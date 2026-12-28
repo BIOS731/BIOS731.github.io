@@ -6,39 +6,24 @@ sidebar: false
 
 This course moves quickly, and the basics below will be reviewed only briefly in class. You are expected to be comfortable with these topics **before the first class**. If any are new or rusty, use the resources here to get up to speed.
 
-You don't need to read everything. Start with the "You should be able to" lists, and focus on what you can't do yet.
-
-## R
+## R and R Markdown
 
 **You should be able to:**
 
 - Write your own functions, and use loops, conditionals, and `apply` or `map` functions
 - Work with vectors, matrices, lists, and data frames
 - Clean and plot data with the tidyverse
-- Organize work in an R Project and use relative file paths
 - Read an error message and start debugging
+- Work comfortably with R Markdown or Quarto
 
 **Resources:**
 
 - [R for Data Science (2e)](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Start here, especially the chapters on [functions](https://r4ds.hadley.nz/functions.html), [iteration](https://r4ds.hadley.nz/iteration.html), and [scripts and projects](https://r4ds.hadley.nz/workflow-scripts.html).
 - [Advanced R](https://adv-r.hadley.nz/) by Hadley Wickham. We'll use ideas from this book throughout the course. Read the [functions](https://adv-r.hadley.nz/functions.html) chapter first.
 - [What They Forgot to Teach You About R](https://rstats.wtf/) by Jenny Bryan and colleagues, especially [project-oriented workflow](https://rstats.wtf/projects) and [debugging](https://rstats.wtf/debugging-r).
-- [STAT 545](https://stat545.com/) by Jenny Bryan. A gentler introduction to R and data analysis.
 - [The tidyverse style guide](https://style.tidyverse.org/) by Hadley Wickham.
-
-## R Markdown and Quarto
-
-**You should be able to:**
-
-- Create a `.qmd` or `.Rmd` file that mixes text, code, and output, and render it to PDF
-- Control what code and output appear using chunk options
-- Write equations in LaTeX
-
-**Resources:**
-
-- [Quarto chapter of R for Data Science](https://r4ds.hadley.nz/quarto.html)
-- [Get started with Quarto](https://quarto.org/docs/get-started/) and [Markdown basics](https://quarto.org/docs/authoring/markdown-basics.html), which includes equations
-- [R Markdown: The Definitive Guide](https://bookdown.org/yihui/rmarkdown/) by Yihui Xie, J.J. Allaire, and Garrett Grolemund
+- [Quarto chapter of R for Data Science](https://r4ds.hadley.nz/quarto.html). A short introduction to writing reports that mix text, code, and output.
+- [R Markdown: The Definitive Guide](https://bookdown.org/yihui/rmarkdown/) by Yihui Xie, J.J. Allaire, and Garrett Grolemund. A reference to look things up in.
 
 ## Git and GitHub
 
@@ -65,6 +50,7 @@ We'll rely on these skills when we use the computing cluster.
 **Resources:**
 
 - [Shell appendix of Happy Git](https://happygitwithr.com/shell) by Jenny Bryan and colleagues. A short introduction for R users.
+- **Windows users:** [Using the terminal on Windows](https://happygitwithr.com/shell#windows-shell-hell) by Jenny Bryan and colleagues. Use Git Bash, which comes with Git for Windows, so that the commands above work on your computer.
 - [The Unix Shell](https://swcarpentry.github.io/shell-novice/) from Software Carpentry. A hands-on tutorial.
 
 ## Matrix notation
@@ -74,7 +60,6 @@ We'll rely on these skills when we use the computing cluster.
 - Multiply, transpose, and invert matrices, and check that dimensions match
 - Write a regression model in matrix form
 - Take derivatives with respect to a vector
-- Recognize positive definite matrices, eigenvalues, and eigenvectors
 
 **Notation.** Vectors are columns unless stated otherwise. For $n$ observations and $p$ predictors, linear regression in matrix form is
 
@@ -90,7 +75,7 @@ $$\frac{\partial\, \mathbf{a}^T\mathbf{x}}{\partial \mathbf{x}} = \mathbf{a}, \q
 
 **Resource:**
 
-- [The Matrix Cookbook](https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf) by Kaare Brandt Petersen and Michael Syskind Pedersen. A reference for matrix identities and derivatives. Look things up in it rather than reading it straight through.
+- [The Matrix Cookbook](https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf) by Kaare Brandt Petersen and Michael Syskind Pedersen. A reference for matrix identities and derivatives.
 
 ## Check yourself
 
