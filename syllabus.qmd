@@ -141,9 +141,9 @@ Quizzes are taken on the scheduled day even if you submit the homework late. If 
 
 ## Labs (20%)
 
-**Completing labs (12%).** Labs are done in class in small groups. Each student submits their own lab results by pushing them to a private personal course GitHub repository, shared with the instructor and TA, before the start of the next week's first class. Use one repository for all labs, with a folder for each lab (e.g., `bios731_labs_wrobel/lab01/`). Labs are graded on completion and good-faith effort, not on having every answer correct. Commits should show your progress through the lab. The first 20 minutes of each lab are AI-free.
+**Completing labs (12%).** Labs are done in class in small groups. Each student submits their own lab results by pushing them to a private personal course GitHub repository, shared with the instructor and TA, before the start of the next class. Use one repository for all labs, with a folder for each lab (e.g., `bios731_labs_wrobel/lab01/`). Labs are graded on completion and good-faith effort, not on having every answer correct. Commits should show your progress through the lab. The first 20 minutes of each lab are AI-free.
 
-**Presenting labs (8%).** At the start of each week, one group will present the previous week's lab (5-10 minutes) and lead a 5-minute discussion. You will choose your own partner, sign up for dates, and present about twice during the semester. See the [presentation template and rubric](lab_presentations.qmd). Each partner will be asked questions individually, and grading emphasizes understanding over polish.
+**Presenting labs (8%).** At the start of every class, one group will present the lab from the previous class (5-10 minutes) and lead a 5-minute discussion. You will choose your own partner, sign up for dates, and present three or four times during the semester. See the [presentation template and rubric](lab_presentations.qmd). Both partners should be ready to answer questions from the audience, and grading emphasizes understanding over polish.
 
 ---
 
@@ -166,7 +166,7 @@ Students will select a computational method from the past five years, apply it t
 
 ## Course Structure
 
-This course meets in person twice weekly. Roughly 60-70% of each class is lecture, and the rest is lab work in small groups. Lecture and lab time will be shorter on days with quizzes or lab presentations.
+This course meets in person twice weekly. Each class opens with a short lab presentation and discussion. Roughly 60-70% of the remaining time is lecture, and the rest is lab work in small groups. Lecture and lab time will be shorter on days with quizzes.
 
 ---
 

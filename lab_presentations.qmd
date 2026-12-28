@@ -8,7 +8,9 @@ format:
 
 ## Overview
 
-At the start of each week, one group presents the previous week's lab. Presentations are 5-10 minutes, followed by 5 minutes of discussion. Use up to 4 slides, or walk through your code directly. Both partners must speak.
+At the start of every class, one group presents the lab from the previous class. Presentations are 5-10 minutes, followed by 5 minutes of discussion. Use up to 4 slides, or walk through your code directly. Both partners must speak.
+
+Your code doesn't need to be finished or correct. The goal is to show your learning process, bugs included.
 
 ## Template
 
@@ -22,19 +24,22 @@ At the start of each week, one group presents the previous week's lab. Presentat
 
 ## Before class
 
-Push your slides or code to your lab repository. If you used AI, say where and what you had tried first.
+Push your slides or code to your lab repository.
 
 ## During discussion
 
-Each partner will be asked at least one question individually, about any part of the lab. You may look at your code, but not at AI tools or your partner.
+Questions should come from the audience, and each partner should answer at least one. For example, you could ask:
+
+- Why did you choose this approach over another one?
+- What would happen if you changed this line or this starting value?
+- We got a different result. What might explain the difference?
 
 ## Grading (10 points)
 
-| Criterion | Graded | Full credit | Partial credit | Little or no credit |
-|-----------|--------|-------------|----------------|---------------------|
-| Individual question | Individually | **4:** correct, or reasons clearly toward an answer | **2-3:** understands the main idea, with gaps | **0-1:** can't explain the work |
-| Code explanation | As a pair | **3:** explains why, not just what | **2:** mostly describes line by line | **0-1:** inaccurate or read aloud |
-| What went wrong | As a pair | **2:** specific, with how it was found or checked | **1:** vague | **0:** missing |
-| Open question and format | As a pair | **1:** real question, on time, both speak | **0.5:** one of these missing | **0:** more than one missing |
+You and your partner share a grade. **You are not graded on whether your code is correct.** It's fine if your code is wrong, still has bugs, or had lots of bugs along the way! What matters is showing that you understand the ideas behind the lab and sharing how you learned them.
 
-Grading emphasizes understanding over polish. You won't lose points for having made mistakes in the lab.
+| What we're looking for | Points | How to earn full credit |
+|------------------------|:------:|-------------------------|
+| **Explain your code** | 4 | Tell us *why* you wrote it that way, not just what each line does |
+| **Share what went wrong** | 3 | Describe a specific problem and how you found it, or how you checked your answer |
+| **Start a discussion** | 3 | Ask the class a real question, stay on time, and make sure you both speak |

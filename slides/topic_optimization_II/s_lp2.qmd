@@ -471,6 +471,7 @@ $$\begin{aligned}
 \end{aligned}$$
 
 ---
+
 ## Complementary slackness theorem
 
 The complementary slackness theorem states:
