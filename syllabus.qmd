@@ -11,10 +11,10 @@ sidebar: false
 **Course Number:** BIOS 731  
 **Section Number:** 1  
 **Credit Hours:** 4  
-**Semester:** Spring 2026  
+**Semester:** Spring 2027  
 
 **Class Hours and Location:**  
-Wednesday & Thursday, 10:00 AM – 11:50 AM, GCR P39  
+Tuesday & Thursday, 10:00 AM – 11:50 AM, Grace Crum Rollins P39  
 
 **Instructor:**  
 Julia Wrobel, PhD  
@@ -26,15 +26,14 @@ julia.wrobel@emory.edu
 1518 Clifton Rd, 1518-002-3AA  
 
 **Office Hours:**  
-Thursdays 1:00 PM- 2:00 PM  
+TBD  
 GCR Room 210  
 
 **Teaching Assistant:**  
-Weijia Qian (weijia.qian@emory.edu)
+TBD
 
 **TA Office Hours:** 
-Tuesdays 11:00 AM - 12:00 PM
-GCR Room 369  
+TBD  
 
 ---
 
@@ -78,7 +77,7 @@ Upon successful completion of the course, students should be able to:
   - The final project applies a recent computational method to a real dataset.
 
 - **Conduct independent research in biostatistics**  
-  - The final exam involves reading a research paper and implementing the proposed method.
+  - The final project involves reading a research paper and implementing the proposed method.
 
 ---
 
@@ -86,12 +85,13 @@ Upon successful completion of the course, students should be able to:
 
 Evaluation will be based on the following components:
 
-| Assessment                         | Percentage |
-|-----------------------------------|------------|
-| Homework (7 assignments)          | 50%        |
-| Final Project and Presentation    | 30%        |
-| Discussion Board (4 posts)        | 10%        |
-| Participation                     | 10%        |
+| Assessment                               | Percentage |
+|------------------------------------------|------------|
+| Homework (5 assignments)                 | 30%        |
+| Homework Quizzes (one per homework)      | 15%        |
+| Labs                                     | 20%        |
+| Final Project and Presentation           | 30%        |
+| Participation                            | 5%         |
 
 ### Grading Scale
 
@@ -107,7 +107,7 @@ Evaluation will be based on the following components:
 
 ---
 
-## Homework (50%)
+## Homework (30%)
 
 Homework must be neat, well organized, and typed. Raw computer output is not acceptable. Numerical output should be incorporated into text or tables, and plots must be clearly labeled.
 
@@ -115,11 +115,29 @@ Students may collaborate, but submitted work must be their own and not identical
 
 Late assignments receive a maximum of half credit. Assignments more than three days late will not be graded.
 
+Each homework is followed by an in-class quiz (see below).
+
 ---
 
-## Participation (10%)
+## Homework Quizzes (15%)
 
-Students are expected to attend class in person. Participation credit requires attendance and engagement in at least 20 lectures through asking or answering questions.
+A 30-minute in-class quiz will be given in the class after each homework is due. Quizzes draw directly from the homework and may include a problem from the assignment, a variation on one, or questions about your code and results. Quizzes are completed individually, without notes or AI tools. Some may involve a short live coding exercise.
+
+Quizzes are taken on the scheduled day even if you submit the homework late. If you must miss a quiz, contact the instructor in advance to arrange a makeup.
+
+---
+
+## Labs (20%)
+
+**Completing labs (12%).** Labs are done in class in small groups. Each student submits their own lab results by pushing them to a private personal course GitHub repository, shared with the instructor and TA, before the start of the next week's first class. Use one repository for all labs, with a folder for each lab (e.g., `bios731_labs_wrobel/lab01/`). Labs are graded on completion and good-faith effort, not on having every answer correct. Commits should show your progress through the lab. The first 20 minutes of each lab are AI-free.
+
+**Presenting labs (8%).** At the start of each week, one group will present the previous week's lab (5-10 minutes) and lead a 5-minute discussion. You will choose your own partner, sign up for dates, and present about twice during the semester. A template will be provided. Each partner will be asked questions individually, and grading emphasizes understanding over polish.
+
+---
+
+## Participation (5%)
+
+Students are expected to attend class in person and take an active part in the course. Ways to participate include asking and answering questions in class, contributing to discussions of lab presentations, and posting on the course discussion board.
 
 ---
 
@@ -134,15 +152,9 @@ Students will select a computational method from the past five years, apply it t
 
 ---
 
-## Discussion Board (10%)
-
-Four discussion posts based on readings and/or seminar lectures.
-
----
-
 ## Course Structure
 
-This course meets in person twice weekly. The first half of each class is lecture-based, and the second half focuses on problem-solving in small groups.
+This course meets in person twice weekly. Roughly 60-70% of each class is lecture, and the rest is lab work in small groups. Lecture and lab time will be shorter on days with quizzes or lab presentations.
 
 ---
 
@@ -150,6 +162,9 @@ This course meets in person twice weekly. The first half of each class is lectur
 
 ### Attendance
 Regular attendance is expected. Classes will be recorded and posted on Canvas.
+
+### Use of AI Tools
+AI use is discouraged in this course. You are expected to attempt every problem yourself before consulting AI tools. If you do use AI, include a brief note saying which tool you used, on which problems, and what you had already tried. You will not be penalized for an honest note. You are responsible for understanding everything you submit, and quizzes and lab presentations will assess that understanding without AI.
 
 ### Readings and Texts
 No required textbook. Suggested references include:
@@ -177,36 +192,36 @@ Students are expected to uphold the Laney Graduate School Honor Code.
 ---
 ## Class Schedule (Updated)
 
-| Date  | Module                   | Topic                                      | Assignment              |
-|-------|--------------------------|--------------------------------------------|-------------------------|
-| 1/14  | Reproducible Computing   | Git/GitHub, reproducible R                 | —                       |
-| 1/15  | Reproducible Computing   | Debugging, profiling                       |                         |
-| 1/21  | Simulation & Resampling  | Simulation studies                         | HW1 due                 |
-| 1/22  | Simulation & Resampling  | Bootstrap & permutation tests              |                         |
-| 1/28  | Reproducible Computing   | Parallelization, parametric reports        |                         |
-| 1/29  | —                        | No class                                   |                         |
-| 2/4   | Optimization I           | Introduction to optimization               | HW2 due                 |
-| 2/5   | Optimization I           | Gradient methods, GLMs                     |                         |
-| 2/11  | Optimization I           | EM I: applications                         |                         |
-| 2/18  | Optimization I           | EM II: theory                              |                         |
-| 2/19  | Optimization I           | MM algorithm                               |                         |
-| 2/25  | Bayesian Computing       | Numerical integration & sampling           | HW3 due                 |
-| 2/26  | Bayesian Computing       | Introduction to MCMC                       |                         |
-| 3/4   | Bayesian Computing       | MCMC II                                    |                         |
-| 3/5   | Bayesian Computing       | -                          
-| Project proposals due  |
-| 3/11  | Spring Break             | No class                                   |                         |
-| 3/12  | Spring Break             | No class                                   |                         |
-| 3/18  | ENAR                     | No class                                   |                         |
-| 3/19  | Cloud Computing          | HPC usage (guest lecture)                  | HW4 due                 |
-| 3/25  | Cloud Computing          | HPC usage (guest lecture)               |                         |
-| 3/26  | R Packages               | Cluster project organization                             | HW5 due                 |
-| 4/1   | R Packages               | Package basics                           |                         |
-| 4/2   | Optimization II          | Rcpp, building a package                    | HW6 due                 |
-| 4/8   | Optimization II          | LP, quantile regression       |                         |
-| 4/9   | Optimization II          | QP, LASSO                               |                         |
-| 4/15  | Optimization II          | ADMM       |                         |
-| 4/16  | Special Topics           | Stochastic gradient descent                                        |                 |
-| 4/22  | Final Presentations      | First half                                 |                         |
-| 4/23  | Final Presentations      | Second half                                |                         |
-| 5/1   | Final Project Due        |                                            |                         |
+| Date  | Module                  | Topic                                 | Assignment            |
+|-------|-------------------------|---------------------------------------|-----------------------|
+| 1/12  | Reproducible Computing  | Git/GitHub, reproducible R            | —                     |
+| 1/14  | Reproducible Computing  | Debugging, profiling                  |                       |
+| 1/19  | Simulation & Resampling | Simulation studies                    | HW1 due               |
+| 1/21  | Simulation & Resampling | Bootstrap & permutation tests         | Quiz 1                |
+| 1/26  | Reproducible Computing  | Parallelization, parametric reports   |                       |
+| 1/28  | TBD                     | Open                                  |                       |
+| 2/2   | Optimization I          | Introduction to optimization          | HW2 due               |
+| 2/4   | Optimization I          | Gradient methods, GLMs                | Quiz 2                |
+| 2/9   | Optimization I          | EM I: applications                    |                       |
+| 2/11  | Optimization I          | EM II: theory                         |                       |
+| 2/16  | Optimization I          | MM algorithm                          |                       |
+| 2/18  | Bayesian Computing      | Numerical integration & sampling      |                       |
+| 2/23  | Bayesian Computing      | Introduction to MCMC                  | HW3 due               |
+| 2/25  | Bayesian Computing      | MCMC II                               | Quiz 3                |
+| 3/2   | TBD                     | Open                                  |                       |
+| 3/4   | TBD                     | Open                                  | Project proposals due |
+| 3/9   | Spring Break            | No class                              |                       |
+| 3/11  | Spring Break            | No class                              |                       |
+| 3/16  | ENAR                    | No class                              |                       |
+| 3/18  | Cloud Computing         | HPC usage (guest lecture)             |                       |
+| 3/23  | Cloud Computing         | HPC usage (guest lecture)             |                       |
+| 3/25  | Cloud Computing         | Cluster project organization          |                       |
+| 3/30  | R Packages              | Package basics                        | HW4 due               |
+| 4/1   | R Packages              | Rcpp, building a package              | Quiz 4                |
+| 4/6   | Optimization II         | LP, quantile regression               |                       |
+| 4/8   | Optimization II         | QP, LASSO                             |                       |
+| 4/13  | Optimization II         | ADMM                                  | HW5 due               |
+| 4/15  | Special Topics          | Stochastic gradient descent           | Quiz 5                |
+| 4/20  | Final Presentations     | First half                            |                       |
+| 4/22  | Final Presentations     | Second half                           |                       |
+| 4/30  | Final Project Due       |                                       |                       |

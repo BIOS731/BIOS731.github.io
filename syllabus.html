@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>BIOS 731: Advanced Statistical Computing – BIOS731</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,15 +38,14 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-ff63373b1067ca6f91cf1456aa1f00a2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ba8f7c244c1f50cbf6c6a3aa3874339a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,8 +84,6 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">BIOS731</span>
     </a>
@@ -180,14 +183,16 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#grading-scale" id="toc-grading-scale" class="nav-link" data-scroll-target="#grading-scale">Grading Scale</a></li>
   </ul></li>
-  <li><a href="#homework-50" id="toc-homework-50" class="nav-link" data-scroll-target="#homework-50">Homework (50%)</a></li>
-  <li><a href="#participation-10" id="toc-participation-10" class="nav-link" data-scroll-target="#participation-10">Participation (10%)</a></li>
+  <li><a href="#homework-30" id="toc-homework-30" class="nav-link" data-scroll-target="#homework-30">Homework (30%)</a></li>
+  <li><a href="#homework-quizzes-15" id="toc-homework-quizzes-15" class="nav-link" data-scroll-target="#homework-quizzes-15">Homework Quizzes (15%)</a></li>
+  <li><a href="#labs-20" id="toc-labs-20" class="nav-link" data-scroll-target="#labs-20">Labs (20%)</a></li>
+  <li><a href="#participation-5" id="toc-participation-5" class="nav-link" data-scroll-target="#participation-5">Participation (5%)</a></li>
   <li><a href="#final-project-and-presentation-30" id="toc-final-project-and-presentation-30" class="nav-link" data-scroll-target="#final-project-and-presentation-30">Final Project and Presentation (30%)</a></li>
-  <li><a href="#discussion-board-10" id="toc-discussion-board-10" class="nav-link" data-scroll-target="#discussion-board-10">Discussion Board (10%)</a></li>
   <li><a href="#course-structure" id="toc-course-structure" class="nav-link" data-scroll-target="#course-structure">Course Structure</a></li>
   <li><a href="#course-policies" id="toc-course-policies" class="nav-link" data-scroll-target="#course-policies">Course Policies</a>
   <ul class="collapse">
   <li><a href="#attendance" id="toc-attendance" class="nav-link" data-scroll-target="#attendance">Attendance</a></li>
+  <li><a href="#use-of-ai-tools" id="toc-use-of-ai-tools" class="nav-link" data-scroll-target="#use-of-ai-tools">Use of AI Tools</a></li>
   <li><a href="#readings-and-texts" id="toc-readings-and-texts" class="nav-link" data-scroll-target="#readings-and-texts">Readings and Texts</a></li>
   <li><a href="#inclusivity" id="toc-inclusivity" class="nav-link" data-scroll-target="#inclusivity">Inclusivity</a></li>
   </ul></li>
@@ -228,9 +233,9 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Course Number:</strong> BIOS 731<br>
 <strong>Section Number:</strong> 1<br>
 <strong>Credit Hours:</strong> 4<br>
-<strong>Semester:</strong> Spring 2026</p>
+<strong>Semester:</strong> Spring 2027</p>
 <p><strong>Class Hours and Location:</strong><br>
-Wednesday &amp; Thursday, 10:00 AM – 11:50 AM, GCR P39</p>
+Tuesday &amp; Thursday, 10:00 AM – 11:50 AM, Grace Crum Rollins P39</p>
 <p><strong>Instructor:</strong><br>
 Julia Wrobel, PhD</p>
 <p><strong>Email:</strong><br>
@@ -238,11 +243,11 @@ julia.wrobel@emory.edu</p>
 <p><strong>School Address / Mailbox:</strong><br>
 1518 Clifton Rd, 1518-002-3AA</p>
 <p><strong>Office Hours:</strong><br>
-Thursdays 1:00 PM- 2:00 PM<br>
+TBD<br>
 GCR Room 210</p>
 <p><strong>Teaching Assistant:</strong><br>
-Weijia Qian (weijia.qian@emory.edu)</p>
-<p><strong>TA Office Hours:</strong> Tuesdays 11:00 AM - 12:00 PM GCR Room 369</p>
+TBD</p>
+<p><strong>TA Office Hours:</strong> TBD</p>
 <hr>
 </section>
 <section id="course-description" class="level2">
@@ -284,7 +289,7 @@ Weijia Qian (weijia.qian@emory.edu)</p>
 </ul></li>
 <li><strong>Conduct independent research in biostatistics</strong>
 <ul>
-<li>The final exam involves reading a research paper and implementing the proposed method.</li>
+<li>The final project involves reading a research paper and implementing the proposed method.</li>
 </ul></li>
 </ul>
 <hr>
@@ -302,20 +307,24 @@ Weijia Qian (weijia.qian@emory.edu)</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Homework (7 assignments)</td>
-<td>50%</td>
+<td>Homework (5 assignments)</td>
+<td>30%</td>
+</tr>
+<tr class="even">
+<td>Homework Quizzes (one per homework)</td>
+<td>15%</td>
+</tr>
+<tr class="odd">
+<td>Labs</td>
+<td>20%</td>
 </tr>
 <tr class="even">
 <td>Final Project and Presentation</td>
 <td>30%</td>
 </tr>
 <tr class="odd">
-<td>Discussion Board (4 posts)</td>
-<td>10%</td>
-</tr>
-<tr class="even">
 <td>Participation</td>
-<td>10%</td>
+<td>5%</td>
 </tr>
 </tbody>
 </table>
@@ -370,16 +379,29 @@ Weijia Qian (weijia.qian@emory.edu)</p>
 <hr>
 </section>
 </section>
-<section id="homework-50" class="level2">
-<h2 class="anchored" data-anchor-id="homework-50">Homework (50%)</h2>
+<section id="homework-30" class="level2">
+<h2 class="anchored" data-anchor-id="homework-30">Homework (30%)</h2>
 <p>Homework must be neat, well organized, and typed. Raw computer output is not acceptable. Numerical output should be incorporated into text or tables, and plots must be clearly labeled.</p>
 <p>Students may collaborate, but submitted work must be their own and not identical to others.</p>
 <p>Late assignments receive a maximum of half credit. Assignments more than three days late will not be graded.</p>
+<p>Each homework is followed by an in-class quiz (see below).</p>
 <hr>
 </section>
-<section id="participation-10" class="level2">
-<h2 class="anchored" data-anchor-id="participation-10">Participation (10%)</h2>
-<p>Students are expected to attend class in person. Participation credit requires attendance and engagement in at least 20 lectures through asking or answering questions.</p>
+<section id="homework-quizzes-15" class="level2">
+<h2 class="anchored" data-anchor-id="homework-quizzes-15">Homework Quizzes (15%)</h2>
+<p>A 30-minute in-class quiz will be given in the class after each homework is due. Quizzes draw directly from the homework and may include a problem from the assignment, a variation on one, or questions about your code and results. Quizzes are completed individually, without notes or AI tools. Some may involve a short live coding exercise.</p>
+<p>Quizzes are taken on the scheduled day even if you submit the homework late. If you must miss a quiz, contact the instructor in advance to arrange a makeup.</p>
+<hr>
+</section>
+<section id="labs-20" class="level2">
+<h2 class="anchored" data-anchor-id="labs-20">Labs (20%)</h2>
+<p><strong>Completing labs (12%).</strong> Labs are done in class in small groups. Each student submits their own lab results by pushing them to a private personal course GitHub repository, shared with the instructor and TA, before the start of the next week’s first class. Use one repository for all labs, with a folder for each lab (e.g., <code>bios731_labs_wrobel/lab01/</code>). Labs are graded on completion and good-faith effort, not on having every answer correct. Commits should show your progress through the lab. The first 20 minutes of each lab are AI-free.</p>
+<p><strong>Presenting labs (8%).</strong> At the start of each week, one group will present the previous week’s lab (5-10 minutes) and lead a 5-minute discussion. You will choose your own partner, sign up for dates, and present about twice during the semester. A template will be provided. Each partner will be asked questions individually, and grading emphasizes understanding over polish.</p>
+<hr>
+</section>
+<section id="participation-5" class="level2">
+<h2 class="anchored" data-anchor-id="participation-5">Participation (5%)</h2>
+<p>Students are expected to attend class in person and take an active part in the course. Ways to participate include asking and answering questions in class, contributing to discussions of lab presentations, and posting on the course discussion board.</p>
 <hr>
 </section>
 <section id="final-project-and-presentation-30" class="level2">
@@ -405,14 +427,9 @@ Weijia Qian (weijia.qian@emory.edu)</p>
 </table>
 <hr>
 </section>
-<section id="discussion-board-10" class="level2">
-<h2 class="anchored" data-anchor-id="discussion-board-10">Discussion Board (10%)</h2>
-<p>Four discussion posts based on readings and/or seminar lectures.</p>
-<hr>
-</section>
 <section id="course-structure" class="level2">
 <h2 class="anchored" data-anchor-id="course-structure">Course Structure</h2>
-<p>This course meets in person twice weekly. The first half of each class is lecture-based, and the second half focuses on problem-solving in small groups.</p>
+<p>This course meets in person twice weekly. Roughly 60-70% of each class is lecture, and the rest is lab work in small groups. Lecture and lab time will be shorter on days with quizzes or lab presentations.</p>
 <hr>
 </section>
 <section id="course-policies" class="level2">
@@ -420,6 +437,10 @@ Weijia Qian (weijia.qian@emory.edu)</p>
 <section id="attendance" class="level3">
 <h3 class="anchored" data-anchor-id="attendance">Attendance</h3>
 <p>Regular attendance is expected. Classes will be recorded and posted on Canvas.</p>
+</section>
+<section id="use-of-ai-tools" class="level3">
+<h3 class="anchored" data-anchor-id="use-of-ai-tools">Use of AI Tools</h3>
+<p>AI use is discouraged in this course. You are expected to attempt every problem yourself before consulting AI tools. If you do use AI, include a brief note saying which tool you used, on which problems, and what you had already tried. You will not be penalized for an honest note. You are responsible for understanding everything you submit, and quizzes and lab presentations will assess that understanding without AI.</p>
 </section>
 <section id="readings-and-texts" class="level3">
 <h3 class="anchored" data-anchor-id="readings-and-texts">Readings and Texts</h3>
@@ -455,9 +476,9 @@ Weijia Qian (weijia.qian@emory.edu)</p>
 <h2 class="anchored" data-anchor-id="class-schedule-updated">Class Schedule (Updated)</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 6%">
-<col style="width: 25%">
-<col style="width: 43%">
+<col style="width: 7%">
+<col style="width: 26%">
+<col style="width: 41%">
 <col style="width: 24%">
 </colgroup>
 <thead>
@@ -470,187 +491,187 @@ Weijia Qian (weijia.qian@emory.edu)</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1/14</td>
+<td>1/12</td>
 <td>Reproducible Computing</td>
 <td>Git/GitHub, reproducible R</td>
 <td>—</td>
 </tr>
 <tr class="even">
-<td>1/15</td>
+<td>1/14</td>
 <td>Reproducible Computing</td>
 <td>Debugging, profiling</td>
 <td></td>
 </tr>
 <tr class="odd">
-<td>1/21</td>
+<td>1/19</td>
 <td>Simulation &amp; Resampling</td>
 <td>Simulation studies</td>
 <td>HW1 due</td>
 </tr>
 <tr class="even">
-<td>1/22</td>
+<td>1/21</td>
 <td>Simulation &amp; Resampling</td>
 <td>Bootstrap &amp; permutation tests</td>
-<td></td>
+<td>Quiz 1</td>
 </tr>
 <tr class="odd">
-<td>1/28</td>
+<td>1/26</td>
 <td>Reproducible Computing</td>
 <td>Parallelization, parametric reports</td>
 <td></td>
 </tr>
 <tr class="even">
-<td>1/29</td>
-<td>—</td>
-<td>No class</td>
+<td>1/28</td>
+<td>TBD</td>
+<td>Open</td>
 <td></td>
 </tr>
 <tr class="odd">
-<td>2/4</td>
+<td>2/2</td>
 <td>Optimization I</td>
 <td>Introduction to optimization</td>
 <td>HW2 due</td>
 </tr>
 <tr class="even">
-<td>2/5</td>
+<td>2/4</td>
 <td>Optimization I</td>
 <td>Gradient methods, GLMs</td>
-<td></td>
+<td>Quiz 2</td>
 </tr>
 <tr class="odd">
-<td>2/11</td>
+<td>2/9</td>
 <td>Optimization I</td>
 <td>EM I: applications</td>
 <td></td>
 </tr>
 <tr class="even">
-<td>2/18</td>
+<td>2/11</td>
 <td>Optimization I</td>
 <td>EM II: theory</td>
 <td></td>
 </tr>
 <tr class="odd">
-<td>2/19</td>
+<td>2/16</td>
 <td>Optimization I</td>
 <td>MM algorithm</td>
 <td></td>
 </tr>
 <tr class="even">
-<td>2/25</td>
+<td>2/18</td>
 <td>Bayesian Computing</td>
 <td>Numerical integration &amp; sampling</td>
-<td>HW3 due</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td>2/26</td>
+<td>2/23</td>
 <td>Bayesian Computing</td>
 <td>Introduction to MCMC</td>
+<td>HW3 due</td>
+</tr>
+<tr class="even">
+<td>2/25</td>
+<td>Bayesian Computing</td>
+<td>MCMC II</td>
+<td>Quiz 3</td>
+</tr>
+<tr class="odd">
+<td>3/2</td>
+<td>TBD</td>
+<td>Open</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>3/4</td>
-<td>Bayesian Computing</td>
-<td>MCMC II</td>
-<td></td>
+<td>TBD</td>
+<td>Open</td>
+<td>Project proposals due</td>
 </tr>
 <tr class="odd">
-<td>3/5</td>
-<td>Bayesian Computing</td>
-<td>-</td>
+<td>3/9</td>
+<td>Spring Break</td>
+<td>No class</td>
 <td></td>
 </tr>
 <tr class="even">
-<td>Project proposals due</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
 <td>3/11</td>
 <td>Spring Break</td>
 <td>No class</td>
 <td></td>
 </tr>
-<tr class="even">
-<td>3/12</td>
-<td>Spring Break</td>
-<td>No class</td>
-<td></td>
-</tr>
 <tr class="odd">
-<td>3/18</td>
+<td>3/16</td>
 <td>ENAR</td>
 <td>No class</td>
 <td></td>
 </tr>
 <tr class="even">
-<td>3/19</td>
+<td>3/18</td>
 <td>Cloud Computing</td>
 <td>HPC usage (guest lecture)</td>
-<td>HW4 due</td>
+<td></td>
 </tr>
 <tr class="odd">
+<td>3/23</td>
+<td>Cloud Computing</td>
+<td>HPC usage (guest lecture)</td>
+<td></td>
+</tr>
+<tr class="even">
 <td>3/25</td>
 <td>Cloud Computing</td>
-<td>HPC usage (guest lecture)</td>
+<td>Cluster project organization</td>
 <td></td>
 </tr>
-<tr class="even">
-<td>3/26</td>
-<td>R Packages</td>
-<td>Cluster project organization</td>
-<td>HW5 due</td>
-</tr>
 <tr class="odd">
-<td>4/1</td>
+<td>3/30</td>
 <td>R Packages</td>
 <td>Package basics</td>
-<td></td>
+<td>HW4 due</td>
 </tr>
 <tr class="even">
-<td>4/2</td>
-<td>Optimization II</td>
+<td>4/1</td>
+<td>R Packages</td>
 <td>Rcpp, building a package</td>
-<td>HW6 due</td>
+<td>Quiz 4</td>
 </tr>
 <tr class="odd">
-<td>4/8</td>
+<td>4/6</td>
 <td>Optimization II</td>
 <td>LP, quantile regression</td>
 <td></td>
 </tr>
 <tr class="even">
-<td>4/9</td>
+<td>4/8</td>
 <td>Optimization II</td>
 <td>QP, LASSO</td>
 <td></td>
 </tr>
 <tr class="odd">
-<td>4/15</td>
+<td>4/13</td>
 <td>Optimization II</td>
 <td>ADMM</td>
-<td></td>
+<td>HW5 due</td>
 </tr>
 <tr class="even">
-<td>4/16</td>
+<td>4/15</td>
 <td>Special Topics</td>
 <td>Stochastic gradient descent</td>
-<td></td>
+<td>Quiz 5</td>
 </tr>
 <tr class="odd">
-<td>4/22</td>
+<td>4/20</td>
 <td>Final Presentations</td>
 <td>First half</td>
 <td></td>
 </tr>
 <tr class="even">
-<td>4/23</td>
+<td>4/22</td>
 <td>Final Presentations</td>
 <td>Second half</td>
 <td></td>
 </tr>
 <tr class="odd">
-<td>5/1</td>
+<td>4/30</td>
 <td>Final Project Due</td>
 <td></td>
 <td></td>
