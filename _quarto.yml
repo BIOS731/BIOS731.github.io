@@ -31,8 +31,13 @@ website:
         menu:
           - text: Cannabis
             href: dataset_cannabis.qmd
+          - text: NHANES
+            href: dataset_nhanes.qmd
           - text: Craniosynothosis
             href: dataset_brfss.qmd
+
+      - text: Homework
+        href: assignments.qmd
 
       - text: Lab Presentations
         href: lab_presentations.qmd

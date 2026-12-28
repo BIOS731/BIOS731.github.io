@@ -1,0 +1,37 @@
+---
+title: "Homework and Projects"
+toc: true
+sidebar: false
+---
+
+## Homework
+
+There is one homework for each module. Assignments are posted on Canvas, and you will submit your work there. Homework is due on **Tuesdays at the start of class (10:00 AM)**, and most are followed by a 30-minute quiz in the next class.
+
+You may collaborate, but the work you submit must be your own. AI use is discouraged, and you should attempt every problem yourself first. See the [syllabus](syllabus.qmd) for the full homework, quiz, late work, and AI policies.
+
+*Dates are tentative and may change.*
+
+| Homework | Module | Due | Quiz |
+|----------|--------|-----|------|
+| Homework 1 | [Reproducible Computing](topic_reproducible_computing.qmd) | Tue 1/19 | Thu 1/21 |
+| Homework 2 | [Simulation and Resampling](topic_simulation.qmd) | Tue 2/2 | Thu 2/4 |
+| Homework 3 | [Optimization I](topic_optimization.qmd) | Tue 2/23 | Thu 2/25 |
+| Homework 4 | [Bayesian Computing](topic_bayesian_computing.qmd) | Tue 3/23 | Thu 3/25 |
+| Homework 5 | [Cluster Computing](topic_cluster_computing.qmd) | Tue 4/6 | Thu 4/8 |
+| Homework 6 | [R Packages](topic_R_packages.qmd) | Tue 4/13 | Thu 4/15 |
+| Homework 7 | [Optimization II](topic_optimization_II.qmd) | Tue 4/20 | No quiz |
+
+: {.striped}
+
+## Final project
+
+You will choose a computational method from the past five years, apply it to a dataset, and present your results to the class. The written report and the presentation each count for half of the project grade.
+
+| Part | Due |
+|------|-----|
+| Project proposal | Thu 3/4 |
+| In-class presentations | Tue 4/20 and Thu 4/22 |
+| Written report | Fri 4/30 |
+
+: {.striped}

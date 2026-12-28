@@ -1,0 +1,37 @@
+---
+title: "NHANES"
+toc: true
+sidebar: false
+---
+
+## Context
+
+The National Health and Nutrition Examination Survey (NHANES) is a study of the health and nutrition of people in the United States, run by the Centers for Disease Control and Prevention (CDC). Participants answer questions about their health, and most also have a physical exam. We will use data collected from August 2021 to August 2023.
+
+## Download the data
+
+The files are not stored on this website. Use the links below to download them from the CDC.
+
+| File | Contents | Data | Codebook |
+|------|----------|------|----------|
+| `DEMO_L` | Age, sex, education, and other demographics | [Download](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.xpt) | [Codebook](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.htm) |
+| `BPXO_L` | Blood pressure, measured three times | [Download](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPXO_L.xpt) | [Codebook](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPXO_L.htm) |
+| `BMX_L` | Height, weight, BMI, and other body measures | [Download](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BMX_L.xpt) | [Codebook](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BMX_L.htm) |
+| `SMQ_L` | Smoking history | [Download](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.xpt) | [Codebook](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.htm) |
+| `BPQ_L` | Blood pressure and cholesterol questionnaire | [Download](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPQ_L.xpt) | [Codebook](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPQ_L.htm) |
+
+: {.striped}
+
+You can read the files into `R` using the `haven` package:
+
+```{r, eval = FALSE}
+library(haven)
+demographics = read_xpt("data/raw/DEMO_L.xpt")
+```
+
+## Things to know
+
+- Each file has one row per participant. `SEQN` is the participant ID, and you can use it to merge the files.
+- The files have different numbers of rows, because not everyone completed every part of the study.
+- Variables and categories are stored as codes, so you will need the codebooks to understand them.
+- NHANES uses a complex survey design. Estimates that ignore the survey weights do not represent the whole US population.
