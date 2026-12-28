@@ -1,0 +1,40 @@
+---
+title: "Lab Presentations"
+format:
+  html:
+    toc: true
+    toc-location: right
+---
+
+## Overview
+
+At the start of each week, one group presents the previous week's lab. Presentations are 5-10 minutes, followed by 5 minutes of discussion. Use up to 4 slides, or walk through your code directly. Both partners must speak.
+
+## Template
+
+**1. Approach (1-2 minutes).** What was the lab asking, and how did you tackle it? Assume everyone has done the lab, so skip the background.
+
+**2. What went wrong (2-3 minutes).** Show one bug, wrong turn, or surprising result. How did you notice it, and what did you do? If nothing broke, show how you checked that your answer was right.
+
+**3. One key piece of code (2-3 minutes).** Pick the 5-15 lines that matter most. Explain what they do, why you wrote them that way, and what would happen if you changed something.
+
+**4. Open question (1 minute).** End with a question for the class that starts a discussion, such as something you're unsure about or another approach you considered.
+
+## Before class
+
+Push your slides or code to your lab repository. If you used AI, say where and what you had tried first.
+
+## During discussion
+
+Each partner will be asked at least one question individually, about any part of the lab. You may look at your code, but not at AI tools or your partner.
+
+## Grading (10 points)
+
+| Criterion | Graded | Full credit | Partial credit | Little or no credit |
+|-----------|--------|-------------|----------------|---------------------|
+| Individual question | Individually | **4:** correct, or reasons clearly toward an answer | **2-3:** understands the main idea, with gaps | **0-1:** can't explain the work |
+| Code explanation | As a pair | **3:** explains why, not just what | **2:** mostly describes line by line | **0-1:** inaccurate or read aloud |
+| What went wrong | As a pair | **2:** specific, with how it was found or checked | **1:** vague | **0:** missing |
+| Open question and format | As a pair | **1:** real question, on time, both speak | **0.5:** one of these missing | **0:** more than one missing |
+
+Grading emphasizes understanding over polish. You won't lose points for having made mistakes in the lab.

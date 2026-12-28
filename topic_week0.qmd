@@ -1,0 +1,106 @@
+---
+title: "Week 0: Before You Start"
+toc: true
+sidebar: false
+---
+
+This course moves quickly, and the basics below will be reviewed only briefly in class. You are expected to be comfortable with these topics **before the first class**. If any are new or rusty, use the resources here to get up to speed.
+
+You don't need to read everything. Start with the "You should be able to" lists, and focus on what you can't do yet.
+
+## R
+
+**You should be able to:**
+
+- Write your own functions, and use loops, conditionals, and `apply` or `map` functions
+- Work with vectors, matrices, lists, and data frames
+- Clean and plot data with the tidyverse
+- Organize work in an R Project and use relative file paths
+- Read an error message and start debugging
+
+**Resources:**
+
+- [R for Data Science (2e)](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Start here, especially the chapters on [functions](https://r4ds.hadley.nz/functions.html), [iteration](https://r4ds.hadley.nz/iteration.html), and [scripts and projects](https://r4ds.hadley.nz/workflow-scripts.html).
+- [Advanced R](https://adv-r.hadley.nz/) by Hadley Wickham. We'll use ideas from this book throughout the course. Read the [functions](https://adv-r.hadley.nz/functions.html) chapter first.
+- [What They Forgot to Teach You About R](https://rstats.wtf/) by Jenny Bryan and colleagues, especially [project-oriented workflow](https://rstats.wtf/projects) and [debugging](https://rstats.wtf/debugging-r).
+- [STAT 545](https://stat545.com/) by Jenny Bryan. A gentler introduction to R and data analysis.
+- [The tidyverse style guide](https://style.tidyverse.org/) by Hadley Wickham.
+
+## R Markdown and Quarto
+
+**You should be able to:**
+
+- Create a `.qmd` or `.Rmd` file that mixes text, code, and output, and render it to PDF
+- Control what code and output appear using chunk options
+- Write equations in LaTeX
+
+**Resources:**
+
+- [Quarto chapter of R for Data Science](https://r4ds.hadley.nz/quarto.html)
+- [Get started with Quarto](https://quarto.org/docs/get-started/) and [Markdown basics](https://quarto.org/docs/authoring/markdown-basics.html), which includes equations
+- [R Markdown: The Definitive Guide](https://bookdown.org/yihui/rmarkdown/) by Yihui Xie, J.J. Allaire, and Garrett Grolemund
+
+## Git and GitHub
+
+**You should be able to:**
+
+- Install Git and connect it to your GitHub account
+- Create a repository, clone it, and link it to an R Project
+- Commit changes with informative messages, then push and pull
+
+**Resources:**
+
+- [Happy Git and GitHub for the useR](https://happygitwithr.com/) by Jenny Bryan and colleagues. This is the main resource. Work through [installing Git](https://happygitwithr.com/install-git), [setting up your GitHub credentials](https://happygitwithr.com/https-pat), and [connecting RStudio to GitHub](https://happygitwithr.com/rstudio-git-github).
+
+## The terminal
+
+**You should be able to:**
+
+- Open a terminal and move between folders (`pwd`, `ls`, `cd`)
+- Create, copy, move, and delete files and folders (`mkdir`, `cp`, `mv`, `rm`)
+- Explain the difference between an absolute and a relative path
+
+We'll rely on these skills when we use the computing cluster.
+
+**Resources:**
+
+- [Shell appendix of Happy Git](https://happygitwithr.com/shell) by Jenny Bryan and colleagues. A short introduction for R users.
+- [The Unix Shell](https://swcarpentry.github.io/shell-novice/) from Software Carpentry. A hands-on tutorial.
+
+## Matrix notation
+
+**You should be able to:**
+
+- Multiply, transpose, and invert matrices, and check that dimensions match
+- Write a regression model in matrix form
+- Take derivatives with respect to a vector
+- Recognize positive definite matrices, eigenvalues, and eigenvectors
+
+**Notation.** Vectors are columns unless stated otherwise. For $n$ observations and $p$ predictors, linear regression in matrix form is
+
+$$\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon},$$
+
+where $\mathbf{y}$ is $n \times 1$, $\mathbf{X}$ is $n \times p$, $\boldsymbol{\beta}$ is $p \times 1$, and $\boldsymbol{\epsilon}$ is $n \times 1$.
+
+**Derivatives to know.** For a vector $\mathbf{x}$, and a constant vector $\mathbf{a}$ and square matrix $\mathbf{A}$:
+
+$$\frac{\partial\, \mathbf{a}^T\mathbf{x}}{\partial \mathbf{x}} = \mathbf{a}, \qquad \frac{\partial\, \mathbf{x}^T\mathbf{A}\mathbf{x}}{\partial \mathbf{x}} = (\mathbf{A} + \mathbf{A}^T)\mathbf{x}$$
+
+**Practice:** use these to show that the least squares estimate is $\hat{\boldsymbol{\beta}} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{y}$ when $\mathbf{X}^T\mathbf{X}$ is invertible.
+
+**Resource:**
+
+- [The Matrix Cookbook](https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf) by Kaare Brandt Petersen and Michael Syskind Pedersen. A reference for matrix identities and derivatives. Look things up in it rather than reading it straight through.
+
+## Check yourself
+
+Before the first class, try this without AI tools:
+
+1. Create a GitHub repository, clone it, and open it as an R Project.
+2. Use the terminal to add a folder called `analysis`.
+3. In that folder, create a Quarto document that simulates data from a linear regression model with two predictors.
+4. Write a function that computes $\hat{\boldsymbol{\beta}}$ using matrix operations, and compare your answer to `lm()`.
+5. Write the model in matrix form in your document, then render it to PDF.
+6. Commit your work with an informative message and push it to GitHub.
+
+If you can do all six steps, you're ready. If you get stuck, go back to the matching section above.

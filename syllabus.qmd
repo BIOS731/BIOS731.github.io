@@ -57,6 +57,18 @@ The course will make heavy use of matrix algebra, including vector and matrix de
 
 R is required for homework assignments unless otherwise specified.
 
+### Expected Background
+
+Students are expected to be comfortable with the following before the first class. These topics will be reviewed briefly in class.
+
+- **R:** writing functions, working with common data structures, and using R Projects
+- **R Markdown or Quarto:** creating and rendering reproducible reports
+- **Git and GitHub:** creating repositories, committing, pushing, and pulling
+- **The terminal:** basic navigation and file management
+- **Matrix notation:** matrix operations and vector derivatives
+
+See [Week 0: Before You Start](topic_week0.qmd) for resources and a self-check exercise.
+
 ---
 
 ## Course Learning Objectives
@@ -131,7 +143,7 @@ Quizzes are taken on the scheduled day even if you submit the homework late. If 
 
 **Completing labs (12%).** Labs are done in class in small groups. Each student submits their own lab results by pushing them to a private personal course GitHub repository, shared with the instructor and TA, before the start of the next week's first class. Use one repository for all labs, with a folder for each lab (e.g., `bios731_labs_wrobel/lab01/`). Labs are graded on completion and good-faith effort, not on having every answer correct. Commits should show your progress through the lab. The first 20 minutes of each lab are AI-free.
 
-**Presenting labs (8%).** At the start of each week, one group will present the previous week's lab (5-10 minutes) and lead a 5-minute discussion. You will choose your own partner, sign up for dates, and present about twice during the semester. A template will be provided. Each partner will be asked questions individually, and grading emphasizes understanding over polish.
+**Presenting labs (8%).** At the start of each week, one group will present the previous week's lab (5-10 minutes) and lead a 5-minute discussion. You will choose your own partner, sign up for dates, and present about twice during the semester. See the [presentation template and rubric](lab_presentations.qmd). Each partner will be asked questions individually, and grading emphasizes understanding over polish.
 
 ---
 

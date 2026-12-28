@@ -100,6 +100,10 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-topics">    
         <li>
+    <a class="dropdown-item" href="./topic_week0.html">
+ <span class="dropdown-text">Week 0: Before You Start</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./topic_reproducible_computing.html">
  <span class="dropdown-text">Reproducible Computing</span></a>
   </li>  
@@ -149,6 +153,10 @@ ul.task-list li input[type="checkbox"] {
     </ul>
   </li>
   <li class="nav-item">
+    <a class="nav-link" href="./lab_presentations.html"> 
+<span class="menu-text">Lab Presentations</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link active" href="./syllabus.html" aria-current="page"> 
 <span class="menu-text">Syllabus</span></a>
   </li>  
@@ -174,7 +182,10 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#instructor-contact-information" id="toc-instructor-contact-information" class="nav-link active" data-scroll-target="#instructor-contact-information">Instructor Contact Information</a></li>
-  <li><a href="#course-description" id="toc-course-description" class="nav-link" data-scroll-target="#course-description">Course Description</a></li>
+  <li><a href="#course-description" id="toc-course-description" class="nav-link" data-scroll-target="#course-description">Course Description</a>
+  <ul class="collapse">
+  <li><a href="#expected-background" id="toc-expected-background" class="nav-link" data-scroll-target="#expected-background">Expected Background</a></li>
+  </ul></li>
   <li><a href="#course-learning-objectives" id="toc-course-learning-objectives" class="nav-link" data-scroll-target="#course-learning-objectives">Course Learning Objectives</a>
   <ul class="collapse">
   <li><a href="#phd-competency-assessed" id="toc-phd-competency-assessed" class="nav-link" data-scroll-target="#phd-competency-assessed">PhD Competency Assessed</a></li>
@@ -262,7 +273,19 @@ TBD</p>
 <p><strong>Prerequisites:</strong> BIOS 707, BIOS 709, or permission of the instructor.</p>
 <p>The course will make heavy use of matrix algebra, including vector and matrix derivatives, norms, eigenvalues and eigenvectors, and matrix inverses.</p>
 <p>R is required for homework assignments unless otherwise specified.</p>
+<section id="expected-background" class="level3">
+<h3 class="anchored" data-anchor-id="expected-background">Expected Background</h3>
+<p>Students are expected to be comfortable with the following before the first class. These topics will be reviewed briefly in class.</p>
+<ul>
+<li><strong>R:</strong> writing functions, working with common data structures, and using R Projects</li>
+<li><strong>R Markdown or Quarto:</strong> creating and rendering reproducible reports</li>
+<li><strong>Git and GitHub:</strong> creating repositories, committing, pushing, and pulling</li>
+<li><strong>The terminal:</strong> basic navigation and file management</li>
+<li><strong>Matrix notation:</strong> matrix operations and vector derivatives</li>
+</ul>
+<p>See <a href="./topic_week0.html">Week 0: Before You Start</a> for resources and a self-check exercise.</p>
 <hr>
+</section>
 </section>
 <section id="course-learning-objectives" class="level2">
 <h2 class="anchored" data-anchor-id="course-learning-objectives">Course Learning Objectives</h2>
@@ -396,7 +419,7 @@ TBD</p>
 <section id="labs-20" class="level2">
 <h2 class="anchored" data-anchor-id="labs-20">Labs (20%)</h2>
 <p><strong>Completing labs (12%).</strong> Labs are done in class in small groups. Each student submits their own lab results by pushing them to a private personal course GitHub repository, shared with the instructor and TA, before the start of the next week’s first class. Use one repository for all labs, with a folder for each lab (e.g., <code>bios731_labs_wrobel/lab01/</code>). Labs are graded on completion and good-faith effort, not on having every answer correct. Commits should show your progress through the lab. The first 20 minutes of each lab are AI-free.</p>
-<p><strong>Presenting labs (8%).</strong> At the start of each week, one group will present the previous week’s lab (5-10 minutes) and lead a 5-minute discussion. You will choose your own partner, sign up for dates, and present about twice during the semester. A template will be provided. Each partner will be asked questions individually, and grading emphasizes understanding over polish.</p>
+<p><strong>Presenting labs (8%).</strong> At the start of each week, one group will present the previous week’s lab (5-10 minutes) and lead a 5-minute discussion. You will choose your own partner, sign up for dates, and present about twice during the semester. See the <a href="./lab_presentations.html">presentation template and rubric</a>. Each partner will be asked questions individually, and grading emphasizes understanding over polish.</p>
 <hr>
 </section>
 <section id="participation-5" class="level2">

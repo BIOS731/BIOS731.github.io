@@ -8,6 +8,8 @@ website:
     right:
       - text: Topics
         menu:
+          - text: "Week 0: Before You Start"
+            href: topic_week0.qmd
           - text: Reproducible Computing
             href: topic_reproducible_computing.qmd
           - text: Simulation and Resampling
@@ -31,6 +33,9 @@ website:
             href: dataset_cannabis.qmd
           - text: Craniosynothosis
             href: dataset_brfss.qmd
+
+      - text: Lab Presentations
+        href: lab_presentations.qmd
 
       - text: Syllabus
         href: syllabus.qmd
