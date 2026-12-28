@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -73,14 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-ba8f7c244c1f50cbf6c6a3aa3874339a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8a6c6d3613ab290d596ef53e5f3d5925.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -141,19 +142,18 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">BIOS731</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -233,6 +233,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -241,7 +242,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -250,7 +251,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -327,7 +328,7 @@ window.Quarto = {
 <ul>
 <li>Do not observe all survival times because some are censored at times <span class="math inline">\(c_1, \ldots, c_n\)</span>.<br>
 </li>
-<li>Actually observe <span class="math inline">\(y_1, \ldots, y_n\)</span>, where <span class="math inline">\(y_i = min(y_0, c_i)\)</span>
+<li>Actually observe <span class="math inline">\(y_1, \ldots, y_n\)</span>, where <span class="math inline">\(y_i = \min(t_i, c_i)\)</span>
 <ul>
 <li>Also have an indicator <span class="math inline">\(\delta_i\)</span> where <span class="math inline">\(\delta_i = 1\)</span> is <span class="math inline">\(y_i \le c_i\)</span>
 <ul>
@@ -348,7 +349,28 @@ window.Quarto = {
 <p>Open the code <code>EM_GMM.R</code> and do the following:</p>
 <ul>
 <li><p>Implement bootstrap standard errors for parameters <span class="math inline">\(\theta\)</span></p></li>
-<li><p>Try out Louis’s method or SEM</p></li>
+<li><p>Implement SEM standard errors and compare them to your bootstrap results. Use the function <code>em_gmm()</code> in <a href="labs/SEM_GMM.R"><code>SEM_GMM.R</code></a>.</p>
+<ol type="1">
+<li>Run EM to convergence to get <span class="math inline">\(\hat{\theta}\)</span>. Use a very small tolerance, such as <code>1e-12</code>. SEM gives wrong answers if EM stops too early.</li>
+<li>For each parameter <span class="math inline">\(i\)</span>, add a small amount <span class="math inline">\(\delta_i = 10^{-4}\hat{\theta}_i\)</span> to <span class="math inline">\(\hat{\theta}_i\)</span> only, and leave the other parameters at their MLEs. Call this <span class="math inline">\(\theta(i)\)</span>.</li>
+<li>Take <strong>one</strong> EM step from <span class="math inline">\(\theta(i)\)</span> to get <span class="math inline">\(\Psi[\theta(i)]\)</span>. Setting <code>max_iter = 2</code> in <code>em_gmm()</code> gives you one step.</li>
+<li>Fill in row <span class="math inline">\(i\)</span> of a <span class="math inline">\(5 \times 5\)</span> matrix <span class="math inline">\(R\)</span> with <span class="math inline">\(r_{ij} = \left\{\Psi_j[\theta(i)] - \hat{\theta}_j\right\}/\delta_i\)</span>.</li>
+<li>Calculate <span class="math inline">\(\widehat{Var}(\hat{\theta}) = I_{Y,Z}(\hat{\theta})^{-1}(\mathcal{I} - R)^{-1}\)</span>. With <span class="math inline">\(\hat{n}_1 = n\hat{\lambda}\)</span> and <span class="math inline">\(\hat{n}_2 = n(1-\hat{\lambda})\)</span>, where <span class="math inline">\(\sigma^2_1\)</span> and <span class="math inline">\(\sigma^2_2\)</span> are variances, the complete data information is</li>
+</ol></li>
+</ul>
+<p><span class="math display">\[I_{Y,Z}(\hat{\theta}) = \text{diag}\left(\frac{\hat{n}_1}{\hat{\sigma}^2_1}, \frac{\hat{n}_2}{\hat{\sigma}^2_2}, \frac{\hat{n}_1}{2\hat{\sigma}^4_1}, \frac{\hat{n}_2}{2\hat{\sigma}^4_2}, \frac{n}{\hat{\lambda}(1-\hat{\lambda})}\right)\]</span></p>
+<ul>
+<li>If you have time, try Louis’s method too</li>
+</ul>
+</section>
+<section id="lab-wrap-up" class="level4">
+<h4 class="anchored" data-anchor-id="lab-wrap-up">Lab wrap-up</h4>
+<p>Answer these questions in this lab’s folder in your GitHub repository:</p>
+<ul>
+<li>What problems did you encounter?</li>
+<li>How difficult was this exercise?</li>
+<li>How far did you get through the exercise?</li>
+<li>What was a technique you used from the lecture?</li>
 </ul>
 <hr>
 </section>
@@ -428,7 +450,102 @@ window.Quarto = {
 6 Milwaukee Baltimore         6         0</code></pre>
 </div>
 </div>
-<p>Modify code above to implement solution to Bradley-Terry ranking. Estimate the Ranking comparing Milwaukee to New York and Milwaukee to Boston.</p>
+<p>Each row gives the results for one pair of teams at one team’s home field. We’ll ignore home field advantage and just count wins.</p>
+<p>The code below does most of the work for you. Your job is to fill in the MM update in the two places marked <code>FILL IN</code>. Recall the update from lecture:</p>
+<p><span class="math display">\[\theta_i^{t+1} = \frac{\sum_{j \ne i}b_{ij}}{\sum_{j \ne i}(b_{ij}+b_{ji})/(\theta_i^t + \theta_j^t)}\]</span></p>
+<p>where <span class="math inline">\(b_{ij}\)</span> is the number of times team <span class="math inline">\(i\)</span> beat team <span class="math inline">\(j\)</span>.</p>
+<p><strong>Step 1.</strong> Run this code to build the matrix of wins, <code>b</code>. Check that you understand what <code>b["Milwaukee", "Boston"]</code> means.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>teams <span class="ot">=</span> <span class="fu">levels</span>(baseball<span class="sc">$</span>home.team)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>n_teams <span class="ot">=</span> <span class="fu">length</span>(teams)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># b[i, j] = number of times team i beat team j</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>b <span class="ot">=</span> <span class="fu">matrix</span>(<span class="dv">0</span>, n_teams, n_teams, <span class="at">dimnames =</span> <span class="fu">list</span>(teams, teams))</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span>(k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(baseball)){</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  home <span class="ot">=</span> <span class="fu">as.character</span>(baseball<span class="sc">$</span>home.team[k])</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  away <span class="ot">=</span> <span class="fu">as.character</span>(baseball<span class="sc">$</span>away.team[k])</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  b[home, away] <span class="ot">=</span> b[home, away] <span class="sc">+</span> baseball<span class="sc">$</span>home.wins[k]</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  b[away, home] <span class="ot">=</span> b[away, home] <span class="sc">+</span> baseball<span class="sc">$</span>away.wins[k]</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Step 2.</strong> This function calculates the log-likelihood, which we’ll use to monitor convergence.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>bt_loglik <span class="ot">=</span> <span class="cf">function</span>(theta, b){</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  ll <span class="ot">=</span> <span class="dv">0</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(b)){</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">ncol</span>(b)){</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span>(i <span class="sc">!=</span> j){</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        ll <span class="ot">=</span> ll <span class="sc">+</span> b[i, j] <span class="sc">*</span> (<span class="fu">log</span>(theta[i]) <span class="sc">-</span> <span class="fu">log</span>(theta[i] <span class="sc">+</span> theta[j]))</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  ll</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Step 3.</strong> Fill in the numerator and denominator of the MM update.</p>
+<ul>
+<li><em>Hint:</em> the numerator is the total number of wins for team <code>i</code>. Which row or column of <code>b</code> is that?</li>
+<li><em>Hint:</em> use <code>theta_old</code>, not <code>theta</code>, on the right-hand side. <code>b[i, others]</code> and <code>theta_old[others]</code> are both vectors, so you don’t need another loop.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>max_iter <span class="ot">=</span> <span class="dv">1000</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>tol <span class="ot">=</span> <span class="fl">1e-10</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>tol_criteria <span class="ot">=</span> <span class="cn">Inf</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>iter <span class="ot">=</span> <span class="dv">1</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>theta <span class="ot">=</span> <span class="fu">rep</span>(<span class="dv">1</span>, n_teams)   <span class="co"># start with all teams equal</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(theta) <span class="ot">=</span> teams</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>loglik <span class="ot">=</span> <span class="fu">rep</span>(<span class="cn">NA</span>, max_iter)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>loglik[<span class="dv">1</span>] <span class="ot">=</span> <span class="fu">bt_loglik</span>(theta, b)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span>(iter <span class="sc">&lt;</span> max_iter <span class="sc">&amp;</span> tol_criteria <span class="sc">&gt;</span> tol){</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  theta_old <span class="ot">=</span> theta   <span class="co"># theta^t in the formula</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n_teams){</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    others <span class="ot">=</span> <span class="fu">setdiff</span>(<span class="dv">1</span><span class="sc">:</span>n_teams, i)   <span class="co"># all teams except team i</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    numerator <span class="ot">=</span> ____     <span class="co"># FILL IN</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    denominator <span class="ot">=</span> ____   <span class="co"># FILL IN</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    theta[i] <span class="ot">=</span> numerator <span class="sc">/</span> denominator</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>  <span class="co"># skill levels are only identifiable relative to one team, so set Baltimore = 1</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>  theta <span class="ot">=</span> theta <span class="sc">/</span> theta[<span class="st">"Baltimore"</span>]</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>  iter <span class="ot">=</span> iter <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>  loglik[iter] <span class="ot">=</span> <span class="fu">bt_loglik</span>(theta, b)</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>  tol_criteria <span class="ot">=</span> loglik[iter] <span class="sc">-</span> loglik[iter <span class="sc">-</span> <span class="dv">1</span>]</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Step 4.</strong> Check your work and interpret your results.</p>
+<ul>
+<li>Plot <code>loglik</code> by iteration. Does it ever decrease? Should it?</li>
+<li>Rank the teams using <code>sort(theta, decreasing = TRUE)</code>.</li>
+<li>What is the estimated probability that Milwaukee beats New York? That Milwaukee beats Boston? Use <span class="math inline">\(Pr(i \mbox{ beats } j) = \theta_i/(\theta_i + \theta_j)\)</span>.</li>
+<li>Compare <code>log(theta)</code> with the results from the <code>BradleyTerry2</code> package. They should be very close.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>bt_mod <span class="ot">=</span> <span class="fu">BTm</span>(<span class="fu">cbind</span>(home.wins, away.wins), home.team, away.team,</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>             <span class="at">data =</span> baseball, <span class="at">id =</span> <span class="st">"team"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">BTabilities</span>(bt_mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Step 5.</strong> Look back at the update. Why does MM let us update each <span class="math inline">\(\theta_i\)</span> separately?</p>
+</section>
+<section id="lab-wrap-up-1" class="level4">
+<h4 class="anchored" data-anchor-id="lab-wrap-up-1">Lab wrap-up</h4>
+<p>Answer these questions in this lab’s folder in your GitHub repository:</p>
+<ul>
+<li>What problems did you encounter?</li>
+<li>How difficult was this exercise?</li>
+<li>How far did you get through the exercise?</li>
+<li>What was a technique you used from the lecture?</li>
+</ul>
 </section>
 </div>
 </div>
@@ -516,7 +633,8 @@ window.Quarto = {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -525,8 +643,69 @@ window.Quarto = {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -540,6 +719,7 @@ window.Quarto = {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -702,44 +882,54 @@ window.Quarto = {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -837,6 +1027,9 @@ window.Quarto = {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

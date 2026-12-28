@@ -121,6 +121,9 @@ Modify the `steepest_descent()` function above to use Newtons method for adjusti
 - How does `newton()` compare with `steepest_descent()` in terms of computation time?
 
 
+{{< include _lab_wrapup.qmd >}}
+
+
 ***
 
 ### Lab: Gradient descent
@@ -132,7 +135,7 @@ Modify the `steepest_descent()` function above to use Newtons method for adjusti
 $$\log(E[Y_i|X_i]) = X_i^T\beta $$
 
 - $Y_i \sim Poisson(\mu_i)$
-- $Var(\mu_i) = \mu_i$
+- $Var(Y_i) = \mu_i$
 - $g'(\mu_i) = \frac{1}{\mu_i}$
 
 $$l(\beta) = \sum_i \left( y_iX_i^T\beta-e^{X_i^T\beta}-\log y_i!\right)$$
@@ -141,7 +144,14 @@ $$l(\beta) = \sum_i \left( y_iX_i^T\beta-e^{X_i^T\beta}-\log y_i!\right)$$
 - **gradient**: $\frac{\partial l(\beta)}{\partial \beta} = \sum_i(Y_i - e^{X_i^T\beta})X_i$
 
 
-- **Hessian**: $\frac{\partial^2 l(\beta)}{\partial \beta^2} = -\sum_i e^{X_i^T\beta} X_i^TX_i$
+- **Hessian**: $\frac{\partial^2 l(\beta)}{\partial \beta^2} = -\sum_i e^{X_i^T\beta} X_iX_i^T$
+
+
+**Matrix form.** Let $X$ be the $n \times p$ matrix whose $i$th row is $X_i^T$ (including a column of 1s for the intercept), let $\mu$ be the $n \times 1$ vector with elements $\mu_i = e^{X_i^T\beta}$, and let $W = \text{diag}(\mu_1, \ldots, \mu_n)$. Then:
+
+- **gradient** ($p \times 1$): $X^T(Y - \mu)$
+- **Hessian** ($p \times p$): $-X^TWX$
+- **Newton update**: $\beta_{t+1} = \beta_t + (X^TWX)^{-1}X^T(Y - \mu)$, where $\mu$ and $W$ are evaluated at $\beta_t$
 
 
 
@@ -151,7 +161,7 @@ The function `newton()` below performs Newton's method for the lab example from 
 
 Simulation study specification:
 
-- simulate from the model $log(E(Y_i = 1|X_i)) = \beta_0 + \beta_1X_i$
+- simulate from the model $\log(E(Y_i|X_i)) = \beta_0 + \beta_1X_i$
   - $\beta_0 = 1$
   - $\beta_1 = 0.3$
   - $X_i \sim N(0, 1)$
@@ -201,7 +211,7 @@ newton = function(x0, tol = 1e-6, max_iter = 100) {
 
 
 
-```{r, echo = TRUE, eval = FALSE}
+```{r, echo = FALSE, eval = FALSE}
 # x is a matric of the covariate values
 # beta0 is a vector of the initial values for beta- what are good starting values?
 newton_poisson = function(beta0 = c(0,0), 
@@ -332,6 +342,9 @@ $$\text{logit}(\pi_i) = \log \left(\frac{\pi_i}{1-\pi_i}\right) = \log\left({\fr
 
 
 - Is logistic regression a convex optimization problem? Why or why not?
+
+
+{{< include _lab_wrapup.qmd >}}
 
 
 ***

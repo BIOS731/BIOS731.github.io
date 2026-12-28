@@ -32,7 +32,7 @@ In this, we will cover basic simulations, bootstrapping, permutation tests, and 
 
 ### Slide Deck: Bootstrap
 
-[![](./slides/topic_simulations/preview_bootstrap.png){width=70%}](./slides/topic_reproducible_computing/s_bootstrap.pdf)
+[![](./slides/topic_simulations/preview_bootstrap.png){width=70%}](./slides/topic_simulations/s_bootstrap.pdf)
 
 **Resampling Methods**  
 [Download slides (PDF)](./slides/topic_simulations/s_bootstrap.pdf)
@@ -42,7 +42,7 @@ In this, we will cover basic simulations, bootstrapping, permutation tests, and 
 
 ### Slide Deck: Benchmarking and parallelization
 
-[![](./slides/topic_simulations/preview_parallel.png){width=70%}](./slides/topic_reproducible_computing/s_parallelization.pdf)
+[![](./slides/topic_simulations/preview_parallel.png){width=70%}](./slides/topic_simulations/s_parallelization.pdf)
 
 **Speeding up your code in R**  
 [Download slides (PDF)](./slides/topic_simulations/s_parallelization.pdf)
@@ -141,6 +141,9 @@ For now, choose **just one simulation scenario** to implement.  If you have time
 Aggregate simulation results.  Use informative tables and/or figures to summarize results.
 
 
+{{< include _lab_wrapup.qmd >}}
+
+
 
 ### Lab: resampling methods
 
@@ -179,6 +182,9 @@ Our goal is to test $H_0: \mu_1 = \mu_2$.  Define test statistic: $t = \bar{X}-\
 3. Repeat `nperm` times. Resulting $t^*$ values form the **empirical null distribution** of $t$.
 4. To compute p-values calculate $Pr(|t^*|> |t|)$
 
+
+{{< include _lab_wrapup.qmd >}}
+
 ***
 
 
@@ -203,6 +209,9 @@ Next, use **microbenchmark** package to compare the performance of the four func
 #### Parallelization
 
 Go back to the lab on simulations. You can start with the solutions file, listed as `partial_solution` on the canvas site.  Parallelize this code.
+
+
+{{< include _lab_wrapup.qmd >}}
 
 
 ***

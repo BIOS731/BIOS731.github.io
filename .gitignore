@@ -19,3 +19,6 @@ search.json
 
 # instructor-only materials
 instructor/
+
+# quiz questions
+/quizzes/

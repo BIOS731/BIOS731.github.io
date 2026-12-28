@@ -174,7 +174,7 @@ $$\hat{\beta} = (X^TX)^{-1}X^TY$$
 $$\log(E[Y_i|X_i]) = X_i^T\beta $$
 
 - $Y_i \sim Poisson(\mu_i)$
-- $Var(\mu_i) = \mu_i$
+- $Var(Y_i) = \mu_i$
 - $g'(\mu_i) = \frac{1}{\mu_i}$
 
 <br>
@@ -198,7 +198,7 @@ $$l(\beta) = \sum_i \left( y_iX_i^T\beta-e^{X_i^T\beta}-\log y_i!\right)$$
 
 Estimate unknown $\beta$ by solving 
 
-$$\hat{\beta} = \arg\min_{\beta} \sum_i \left( y_iX_i^T\beta-e^{X_i^T\beta}-\log y_i!\right)$$
+$$\hat{\beta} = \arg\max_{\beta} \sum_i \left( y_iX_i^T\beta-e^{X_i^T\beta}-\log y_i!\right)$$
 
 
 ::: notes
@@ -220,7 +220,7 @@ Can solve using steepest descent or Newton
 - **gradient**: $\frac{\partial l(\beta)}{\partial \beta} = \sum_i(Y_i - e^{X_i^T\beta})X_i$
 
 <br>
-- **Hessian**: $\frac{\partial^2 l(\beta)}{\partial \beta^2} = -\sum_i e^{X_i^T\beta} X_i^TX_i$
+- **Hessian**: $\frac{\partial^2 l(\beta)}{\partial \beta^2} = -\sum_i e^{X_i^T\beta} X_iX_i^T$
 
 - **Is this a convex optimization problem?**
 
@@ -235,9 +235,11 @@ Check the dimensions on this and make sure they are good, if not mess around wit
 ## Poisson regression optimization
 
 
-Using **Steepest Descent**:
+Using **Steepest Ascent**:
 
-$$\beta_{t+1} = \beta_t - \alpha \frac{\partial l(\beta)}{\partial \beta}$$
+$$\beta_{t+1} = \beta_t + \alpha \frac{\partial l(\beta)}{\partial \beta}$$
+
+- We add because we are **maximizing** $l(\beta)$. This is the same as steepest descent on $-l(\beta)$.
 
 Using **Newton's Method**
 

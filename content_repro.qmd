@@ -175,6 +175,9 @@ create_r_project_skeleton <- function(base_path,
 ```
 
 
+{{< include _lab_wrapup.qmd >}}
+
+
 
 
 ### Lab: CDC open data
@@ -220,6 +223,9 @@ I've done most of these steps for us already by creating an example project fold
 
 - Push your finished project to GitHub
 - Clone one of your classmate's repos and try to run their final report document. Was it fully reproducible?
+
+
+{{< include _lab_wrapup.qmd >}}
 
 
 

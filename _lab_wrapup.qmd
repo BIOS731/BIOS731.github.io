@@ -1,0 +1,8 @@
+#### Lab wrap-up
+
+Answer these questions in this lab's folder in your GitHub repository:
+
+- What problems did you encounter?
+- How difficult was this exercise?
+- How far did you get through the exercise?
+- What was a technique you used from the lecture?

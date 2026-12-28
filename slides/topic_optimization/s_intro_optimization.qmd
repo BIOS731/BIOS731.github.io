@@ -547,7 +547,7 @@ for all sufficiently large $n$.
 
 ## Quadratic convergence
 
-Example: $x_n = 1 + (\frac{1}{n})^{2n}$ converges quadratically to 1.
+Example: $x_n = 1 + (\frac{1}{n})^{2^n}$ converges quadratically to 1.
 
 ---
 
@@ -783,6 +783,49 @@ This is basically steepest descent, with a better step size update that changes 
 
 ::: notes
 Basically, Newtons method makes a quadratic approximation to the target function $f$ at each step
+:::
+
+---
+
+## Why is Newton's method so fast?
+
+\fontsize{10pt}{11pt}\selectfont
+Taylor expand $f'(x^*)$ around the current guess $x_t$. For some $\xi_t$ between $x_t$ and $x^*$,
+
+$$0 = f'(x^*) = f'(x_t) + f''(x_t)(x^* - x_t) + \frac{1}{2}f'''(\xi_t)(x^*-x_t)^2$$
+
+Divide by $f''(x_t)$ and use the Newton update $x_{t+1} = x_t - f'(x_t)/f''(x_t)$:
+
+$$x_{t+1} - x^* = \frac{f'''(\xi_t)}{2f''(x_t)}(x_t - x^*)^2$$
+
+- The new error is proportional to the old error **squared**, which is quadratic convergence
+- Only holds if $x_0$ is close enough to $x^*$ and $f''(x^*) \ne 0$
+
+::: notes
+Assumes f has a continuous third derivative. Newton can diverge from a bad starting value.
+See also Givens and Hoeting p. 29.
+:::
+
+---
+
+## Why is Newton's method so fast?
+
+\fontsize{10pt}{11pt}\selectfont
+Newton's method for $f(x) = (x-50)^2 + e^x/50$, starting at $x_0 = 9$:
+
+| $t$ | Error $\lvert x_t - x^* \rvert$ | Error / (previous error)$^2$ |
+|:---:|:-------------------:|:----------------------------:|
+| 0 | 0.67 | |
+| 1 | 0.18 | 0.400 |
+| 2 | 0.015 | 0.462 |
+| 3 | 0.00010 | 0.486 |
+| 4 | 0.0000000051 | 0.488 |
+
+- The number of correct digits roughly **doubles** at each step
+- The last column approaches $\frac{f'''(x^*)}{2f''(x^*)} = 0.488$, just as the theory says
+
+::: notes
+This is the same function as in the lab. The minimum is at x = 8.3348.
 :::
 
 ---

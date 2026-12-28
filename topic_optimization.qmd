@@ -11,3 +11,22 @@ Is this module we will first cover convex optimization and gradient descent. In 
 -   [EM 1: Applications](content_EM.qmd)
 -   [EM 2: Theory and Inference](content_EM.qmd)
 -   [MM Algorithm](content_EM.qmd)
+
+## Comparing optimization algorithms
+
+This table summarizes the optimization algorithms covered in this course, including those from [Optimization, Part 2](topic_optimization_II.qmd). For nonconvex problems, these algorithms may only find a local solution, so it helps to try several starting values.
+
+| Algorithm | Good for | Convex or nonconvex? | Handles constraints? | Pros | Cons |
+|-----------|----------|----------------------|----------------------|------|------|
+| **Steepest descent** | Smooth functions | Both | No | Simple; only needs the gradient | Slow; sensitive to step size |
+| **Newton's method** | Smooth functions with few parameters | Both, but most reliable for convex | No | Very fast near the solution | Needs the Hessian; can diverge from a bad starting value |
+| **Fisher scoring / IRLS** | Maximum likelihood, especially GLMs | Both | No | Often more stable than Newton's method; gives standard errors | Needs the expected information |
+| **Quasi-Newton (BFGS)** | Smooth functions when the Hessian is hard to derive | Both | Not in its basic form | Fast; approximates the Hessian for you | Stores a large matrix when there are many parameters |
+| **EM** | Missing data and latent variables | Both, often nonconvex | Sometimes, through the M-step | Likelihood never decreases; often easy to code | Can be slow; no automatic standard errors |
+| **MM** | Hard problems that can be replaced with a simpler function | Both | Sometimes, through the surrogate function | Objective never gets worse; can separate parameters | Can be slow; finding a good surrogate takes work |
+| **Simplex method** | Linear programs | Convex (linear) | Yes | Exact solution at a corner point; fast in practice | Only for linear programs; slow in the worst case |
+| **Interior point** | Linear, quadratic, and other convex programs | Mostly convex | Yes | Works well for large problems; few iterations | Each iteration is expensive |
+| **ADMM** | Problems that split into simpler parts, such as the LASSO | Mostly convex | Yes | Breaks up hard problems; can run in parallel | Slow to reach high accuracy; has a tuning parameter |
+| **Stochastic gradient descent** | Very large datasets, such as in deep learning | Both | Not in its basic form | Each step is cheap | Noisy; sensitive to the learning rate |
+
+: {.striped}

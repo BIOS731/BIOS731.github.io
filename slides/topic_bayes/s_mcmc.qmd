@@ -365,6 +365,51 @@ Recall our hope is that our Markov chain will, after many simulations, converge 
 
 ---
 
+## Why does Metropolis-Hastings work?
+
+\fontsize{10pt}{11pt}\selectfont
+**Step 1: show the chain is reversible.** For $y \ne x$, moving from $x$ to $y$ means proposing $y$ and then accepting it, so the transition density is $P(y|x) = q(y|x)\alpha(y|x)$. Then
+
+\begin{align*}
+\pi(x)P(y|x) &= \pi(x)q(y|x)\min\left\{\frac{\pi(y)q(x|y)}{\pi(x)q(y|x)}, 1\right\}\\[2mm]
+&= \min\left\{\pi(y)q(x|y),\ \pi(x)q(y|x)\right\}
+\end{align*}
+
+This is unchanged if we swap $x$ and $y$, so
+
+$$\pi(x)P(y|x) = \pi(y)P(x|y)$$
+
+This is called **detailed balance**.
+
+::: notes
+If y = x, detailed balance holds trivially. This covers the case where the proposal is rejected and the chain stays put.
+:::
+
+---
+
+## Why does Metropolis-Hastings work?
+
+\fontsize{10pt}{11pt}\selectfont
+**Step 2: show $\pi$ is the stationary distribution.** Suppose the current state is a draw from $\pi$. The distribution of the next state is
+
+\begin{align*}
+\int \pi(x)P(y|x)dx &= \int \pi(y)P(x|y)dx && \text{(detailed balance)}\\[2mm]
+&= \pi(y)\int P(x|y)dx\\[2mm]
+&= \pi(y)
+\end{align*}
+
+- If the current state follows $\pi$, so does the next one
+- We never needed the normalizing constant of $\pi$, because it cancels in the acceptance ratio
+- This shows that $\pi$ is stationary. Getting there from any starting point also requires the chain to be ergodic
+
+::: notes
+P(x|y) integrates to 1 over x because the chain has to go somewhere.
+We are being a little informal: P also has a point mass at the current state from rejections, but detailed balance covers that too.
+Ergodicity is covered on the Convergence slide.
+:::
+
+---
+
 ## Simple example
 
 Say we want to sample from the probability distribution $p(x)$ given below:
@@ -768,7 +813,7 @@ detail, but ...
 - E rgodicity means that the chain can move anywhere at each
 step, which is ensured if $q(y|x)>0$ everywhere
 
-- By construction, Metropolis chains are reversible, so that  $\pi(y|x)$ is the stationary distribution
+- By construction, Metropolis chains are reversible, so that $\pi(x)$ is the stationary distribution
 
 ---
 

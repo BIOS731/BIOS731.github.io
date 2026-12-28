@@ -125,7 +125,7 @@ Homework must be neat, well organized, and typed. Raw computer output is not acc
 
 Students may collaborate, but submitted work must be their own and not identical to others.
 
-Late assignments receive a maximum of half credit. Assignments more than three days late will not be graded.
+Homework is due on Tuesdays at the start of class (10:00 AM). Late assignments receive a maximum of half credit. Assignments more than three days late will not be graded.
 
 Each homework is followed by an in-class quiz (see below).
 
@@ -208,8 +208,8 @@ Students are expected to uphold the Laney Graduate School Honor Code.
 |-------|-------------------------|---------------------------------------|-----------------------|
 | 1/12  | Reproducible Computing  | Git/GitHub, reproducible R            | —                     |
 | 1/14  | Reproducible Computing  | Debugging, profiling                  |                       |
-| 1/19  | Simulation & Resampling | Simulation studies                    | HW1 due               |
-| 1/21  | Simulation & Resampling | Bootstrap & permutation tests         | Quiz 1                |
+| 1/19  | Simulation & Resampling | Simulation studies                    | HW1 due; [read simulation paper](topic_simulation.qmd) |
+| 1/21  | Simulation & Resampling | Bootstrap & permutation tests         | Quiz 1; [read bootstrap paper](topic_simulation.qmd) |
 | 1/26  | Reproducible Computing  | Parallelization, parametric reports   |                       |
 | 1/28  | TBD                     | Open                                  |                       |
 | 2/2   | Optimization I          | Introduction to optimization          | HW2 due               |

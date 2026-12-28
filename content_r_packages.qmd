@@ -26,20 +26,20 @@ library(microbenchmark)
 
 ### Slide Deck: Introduction to R packages
 
-[![](./slides/topic_R_packages/preview_package.png){width=70%}](./slides/topic_R_packages/s_packages.pdf)
+[![](./slides/topic_r_packages/preview_package.png){width=70%}](./slides/topic_r_packages/s_packages.pdf)
 
 **Intro R packages**
-[Download slides (PDF)](./slides/topic_R_packages/s_packages.pdf)
+[Download slides (PDF)](./slides/topic_r_packages/s_packages.pdf)
 
 
 ***
 
 ### Slide Deck: Rcpp
 
-[![](./slides/topic_R_packages/preview_rcpp.png){width=70%}](./slides/topic_R_packages/s_rcpp.pdf)
+[![](./slides/topic_r_packages/preview_rcpp.png){width=70%}](./slides/topic_r_packages/s_rcpp.pdf)
 
 **Intro R packages**
-[Download slides (PDF)](./slides/topic_R_packages/s_rcpp.pdf)
+[Download slides (PDF)](./slides/topic_r_packages/s_rcpp.pdf)
 
 
 ***
@@ -141,6 +141,9 @@ fit_faithful <- cavi_mixture(faithful$waiting, K = 2, sigma2 = 100)
 fit_faithful$m
 table(fit_faithful$clusters)
 ```
+
+
+{{< include _lab_wrapup.qmd >}}
 
 ***
 

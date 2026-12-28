@@ -10,7 +10,7 @@ Covers best practices for simulation studies in the first lecture, then bootstra
 - [Parallelization and other speedup tricks](content_simulations.qmd)
 
 
-A couple of papers I highly recommend reading on these topics are:
+**Required reading.** Read each paper before class:
 
-- [Using simulation studies to evaluate statistical methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC6492164/) 
-- [Bootstrap](literature/hesterberg_bootstrap.pdf)
+- Before the simulation studies lecture (1/19): [Using simulation studies to evaluate statistical methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC6492164/)
+- Before the bootstrap lecture (1/21): [Bootstrap](literature/hesterberg_bootstrap.pdf)

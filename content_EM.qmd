@@ -90,7 +90,7 @@ Open the code `EM_GMM.R` and do the following:
 Suppose we have survival times $t_1, \ldots, t_n \sim Exponential(\lambda)$. 
 
 * Do not observe all survival times because some are censored at times $c_1, \ldots, c_n$.  
-* Actually observe $y_1, \ldots, y_n$, where $y_i = min(y_0, c_i)$
+* Actually observe $y_1, \ldots, y_n$, where $y_i = \min(t_i, c_i)$
   * Also have an indicator $\delta_i$ where $\delta_i = 1$ is $y_i \le c_i$
     * i.e. $\delta_i = 1$ if not censored and $\delta_i = 0$ if censored
 
@@ -113,7 +113,19 @@ Open the code `EM_GMM.R` and do the following:
 
 - Implement bootstrap standard errors for parameters $\theta$
 
-- Try out Louis's method or SEM
+- Implement SEM standard errors and compare them to your bootstrap results. Use the function `em_gmm()` in [`SEM_GMM.R`](labs/SEM_GMM.R).
+  1. Run EM to convergence to get $\hat{\theta}$. Use a very small tolerance, such as `1e-12`. SEM gives wrong answers if EM stops too early.
+  2. For each parameter $i$, add a small amount $\delta_i = 10^{-4}\hat{\theta}_i$ to $\hat{\theta}_i$ only, and leave the other parameters at their MLEs. Call this $\theta(i)$.
+  3. Take **one** EM step from $\theta(i)$ to get $\Psi[\theta(i)]$. Setting `max_iter = 2` in `em_gmm()` gives you one step.
+  4. Fill in row $i$ of a $5 \times 5$ matrix $R$ with $r_{ij} = \left\{\Psi_j[\theta(i)] - \hat{\theta}_j\right\}/\delta_i$.
+  5. Calculate $\widehat{Var}(\hat{\theta}) = I_{Y,Z}(\hat{\theta})^{-1}(\mathcal{I} - R)^{-1}$. With $\hat{n}_1 = n\hat{\lambda}$ and $\hat{n}_2 = n(1-\hat{\lambda})$, where $\sigma^2_1$ and $\sigma^2_2$ are variances, the complete data information is
+
+$$I_{Y,Z}(\hat{\theta}) = \text{diag}\left(\frac{\hat{n}_1}{\hat{\sigma}^2_1}, \frac{\hat{n}_2}{\hat{\sigma}^2_2}, \frac{\hat{n}_1}{2\hat{\sigma}^4_1}, \frac{\hat{n}_2}{2\hat{\sigma}^4_2}, \frac{n}{\hat{\lambda}(1-\hat{\lambda})}\right)$$
+
+- If you have time, try Louis's method too
+
+
+{{< include _lab_wrapup.qmd >}}
 
 
 ***
@@ -211,7 +223,105 @@ head(baseball)
 ```
 
 
-Modify code above to implement solution to Bradley-Terry ranking. Estimate the Ranking comparing Milwaukee to New York and Milwaukee to Boston.
+Each row gives the results for one pair of teams at one team's home field. We'll ignore home field advantage and just count wins.
+
+The code below does most of the work for you. Your job is to fill in the MM update in the two places marked `FILL IN`. Recall the update from lecture:
+
+$$\theta_i^{t+1} = \frac{\sum_{j \ne i}b_{ij}}{\sum_{j \ne i}(b_{ij}+b_{ji})/(\theta_i^t + \theta_j^t)}$$
+
+where $b_{ij}$ is the number of times team $i$ beat team $j$.
+
+**Step 1.** Run this code to build the matrix of wins, `b`. Check that you understand what `b["Milwaukee", "Boston"]` means.
+
+```{r, eval = FALSE, echo = TRUE}
+teams = levels(baseball$home.team)
+n_teams = length(teams)
+
+# b[i, j] = number of times team i beat team j
+b = matrix(0, n_teams, n_teams, dimnames = list(teams, teams))
+
+for(k in 1:nrow(baseball)){
+  home = as.character(baseball$home.team[k])
+  away = as.character(baseball$away.team[k])
+
+  b[home, away] = b[home, away] + baseball$home.wins[k]
+  b[away, home] = b[away, home] + baseball$away.wins[k]
+}
+
+b
+```
+
+**Step 2.** This function calculates the log-likelihood, which we'll use to monitor convergence.
+
+```{r, eval = FALSE, echo = TRUE}
+bt_loglik = function(theta, b){
+  ll = 0
+  for(i in 1:nrow(b)){
+    for(j in 1:ncol(b)){
+      if(i != j){
+        ll = ll + b[i, j] * (log(theta[i]) - log(theta[i] + theta[j]))
+      }
+    }
+  }
+  ll
+}
+```
+
+**Step 3.** Fill in the numerator and denominator of the MM update.
+
+- *Hint:* the numerator is the total number of wins for team `i`. Which row or column of `b` is that?
+- *Hint:* use `theta_old`, not `theta`, on the right-hand side. `b[i, others]` and `theta_old[others]` are both vectors, so you don't need another loop.
+
+```{r, eval = FALSE, echo = TRUE}
+max_iter = 1000
+tol = 1e-10
+tol_criteria = Inf
+iter = 1
+
+theta = rep(1, n_teams)   # start with all teams equal
+names(theta) = teams
+loglik = rep(NA, max_iter)
+loglik[1] = bt_loglik(theta, b)
+
+while(iter < max_iter & tol_criteria > tol){
+
+  theta_old = theta   # theta^t in the formula
+
+  for(i in 1:n_teams){
+    others = setdiff(1:n_teams, i)   # all teams except team i
+
+    numerator = ____     # FILL IN
+    denominator = ____   # FILL IN
+
+    theta[i] = numerator / denominator
+  }
+
+  # skill levels are only identifiable relative to one team, so set Baltimore = 1
+  theta = theta / theta["Baltimore"]
+
+  iter = iter + 1
+  loglik[iter] = bt_loglik(theta, b)
+  tol_criteria = loglik[iter] - loglik[iter - 1]
+}
+```
+
+**Step 4.** Check your work and interpret your results.
+
+- Plot `loglik` by iteration. Does it ever decrease? Should it?
+- Rank the teams using `sort(theta, decreasing = TRUE)`.
+- What is the estimated probability that Milwaukee beats New York? That Milwaukee beats Boston? Use $Pr(i \mbox{ beats } j) = \theta_i/(\theta_i + \theta_j)$.
+- Compare `log(theta)` with the results from the `BradleyTerry2` package. They should be very close.
+
+```{r, eval = FALSE, echo = TRUE}
+bt_mod = BTm(cbind(home.wins, away.wins), home.team, away.team,
+             data = baseball, id = "team")
+BTabilities(bt_mod)
+```
+
+**Step 5.** Look back at the update. Why does MM let us update each $\theta_i$ separately?
+
+
+{{< include _lab_wrapup.qmd >}}
 
 
 

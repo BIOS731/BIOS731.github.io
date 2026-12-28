@@ -113,5 +113,8 @@ Use `vim power_sim.R` to make one of the following changes, then resubmit the ar
 
 **Option B** — change `alpha` from 0.05 to 0.01. How does power change?
 
+
+{{< include _lab_wrapup.qmd >}}
+
 ***
 :::

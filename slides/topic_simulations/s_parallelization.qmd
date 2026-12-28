@@ -605,17 +605,97 @@ From [R programming for Data Science](https://bookdown.org/rdpeng/rprogdatascien
 
 ---
 
-## Profiling: return to Ex. 2 (powers of a matrix)
+## Profiling example: which part is slow?
 
-**Rprof()** function gives a report of (approximately) how much time each function/operation within your code takes. To see the effect of memory allocation, enable tracking of **garbage collection** (GC)
+\fontsize{10pt}{11pt}\selectfont
+This function bootstraps the slope from a linear regression.
 
-
-```{r, echo = T, cache = T, eval = F}
-Rprof(gc.profiling = TRUE) # start monitoring
-invisible(powers1(x, 8)) # suppress function output
-Rprof(NULL) # stop monitoring
-summaryRprof() # see the report
+```{r}
+boot_slow <- function(x, y, B){
+  slopes <- c()
+  for(b in 1:B){
+    idx <- sample(length(y), replace = TRUE)
+    fit <- lm(y[idx] ~ x[idx])
+    slopes <- c(slopes, coef(fit)[2])
+  }
+  slopes
+}
 ```
+
+**Make a guess:** what would you fix first?
+
+::: notes
+Most people will say growing the vector `slopes`, since we just told them not to do that. Let them commit to an answer before the next slide.
+:::
+
+---
+
+## Profiling example: ask the profiler
+
+\fontsize{10pt}{11pt}\selectfont
+
+```{r, eval = FALSE}
+Rprof("profile.out")                 # start recording
+slopes <- boot_slow(x, y, B = 5000)
+Rprof(NULL)                          # stop recording
+summaryRprof("profile.out")$by.total
+```
+
+Results from one run (yours will differ a little):
+
+| Function | % of total time |
+|:---------|:---------------:|
+| `lm` | 73 |
+| `c` | 24 |
+| `sample` | 4 |
+
+- Most of the time is spent in `lm()`, not in growing the vector
+- `lm()` does a lot of extra work, but we only need the slope
+
+::: notes
+Demo this live with profvis::profvis(boot_slow(x, y, 5000)), which shows the time next to each line of code.
+c() is also called inside lm, so growing the vector is less than 24%.
+:::
+
+---
+
+## Profiling example: fix the slow part
+
+\fontsize{10pt}{11pt}\selectfont
+The slope in simple linear regression is $\widehat{Cov}(x, y)/\widehat{Var}(x)$, so we don't need `lm()`.
+
+```{r}
+boot_fast <- function(x, y, B){
+  slopes <- numeric(B)
+  for(b in 1:B){
+    idx <- sample(length(y), replace = TRUE)
+    slopes[b] <- cov(x[idx], y[idx]) / var(x[idx])
+  }
+  slopes
+}
+```
+
+---
+
+## Profiling example: did it work?
+
+\fontsize{10pt}{11pt}\selectfont
+
+| Version | Seconds for 5,000 bootstraps |
+|:--------|:----------------------------:|
+| Original | 1.02 |
+| Only fix the growing vector | 0.91 |
+| Also replace `lm()` | 0.09 |
+
+- Fixing the "obvious" problem saved about 10%
+- Fixing what the profiler found made the code about **10 times faster**
+
+**Lesson:** profile first, then fix the slowest part. Always check that you still get the same answer.
+
+::: notes
+With the same seed, boot_slow and boot_fast give identical slopes.
+n = 200 here.
+:::
 
 ---
 
@@ -634,29 +714,8 @@ summaryRprof() # see the report
 
 If significant time of your program is spend in GC
 
-  * you may be doing a lot of dynamic memory allocation (the case of powers1)
+  * you may be doing a lot of dynamic memory allocation (e.g. growing a vector in a loop)
   
   * you may be storing a lot of temporary objects
   
   * you may be consistently changing objects of large sizes
-
----
-
-## Profiling: return to Ex. 3 (powers of a matrix)
-
-```{r}
-powers3 <- function(x, dg){
-  # allocate memory in advance
-  pw <- matrix(x, length(x), dg) 
-  prod <- x # current product
-  for (i in 2:dg){
-    prod <- prod * x
-    pw[ , i] <- prod # no cbind
-  }
-  return(pw)
-}
-
-```
-
-
-

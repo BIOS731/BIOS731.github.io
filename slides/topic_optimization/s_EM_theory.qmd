@@ -539,13 +539,13 @@ I_Y(\hat{\theta}) &= I_{Y,Z}(\hat{\theta}) - I_{Z | Y}(\hat{\theta})\\[2mm]
 
 Then, substituting (1) and inverting gives
 
-$$\widehat{Var}(\hat{\theta}) = I_Y(\hat{\theta})^{-1} = I_{Y,Z}(\hat{\theta})^{-1}\left[\mathcal{I}- \Psi'(\hat{\theta}^T)\right]^{-1}\tag{2}.$$
+$$\widehat{Var}(\hat{\theta}) = I_Y(\hat{\theta})^{-1} = I_{Y,Z}(\hat{\theta})^{-1}\left[\mathcal{I}- \Psi'(\hat{\theta})^T\right]^{-1}\tag{2}.$$
 
 ::: notes
 Dempster is original EM paper
 
 (2) means that the observed-data asymptotic variance can be obtained by inflating the
-complete-data asymptotic variance by the factor $\left[\mathcal{I}- \Psi'(\hat{\theta}^T)\right]^{-1}$
+complete-data asymptotic variance by the factor $\left[\mathcal{I}- \Psi'(\hat{\theta})^T\right]^{-1}$
 :::
   
 
@@ -556,10 +556,10 @@ complete-data asymptotic variance by the factor $\left[\mathcal{I}- \Psi'(\hat{\
 
 ## Supplemented EM (SEM)
 
-$$\widehat{Var}(\hat{\theta}) = I_Y(\hat{\theta})^{-1} = I_{Y,Z}(\hat{\theta})^{-1}\left[\mathcal{I}- \Psi'(\hat{\theta}^T)\right]^{-1}\tag{2}$$
+$$\widehat{Var}(\hat{\theta}) = I_Y(\hat{\theta})^{-1} = I_{Y,Z}(\hat{\theta})^{-1}\left[\mathcal{I}- \Psi'(\hat{\theta})^T\right]^{-1}\tag{2}$$
 
 - (2) means that the observed-data asymptotic variance can be obtained by inflating the
-complete-data asymptotic variance by the factor $\left[\mathcal{I}- \Psi'(\hat{\theta}^T)\right]^{-1}$
+complete-data asymptotic variance by the factor $\left[\mathcal{I}- \Psi'(\hat{\theta})^T\right]^{-1}$
 
 - Smaller missingness $\implies$ smaller $\Psi'$ $\implies$ less variance inflation and faster
 convergence.
@@ -630,10 +630,30 @@ Step 2 is the initialization of SEM
 
 ## SEM Algorithm
 
-- The MLE $\hat{\theta}$ should be obtained at a very low tolerance (e.g. $\epsilon = 10^{-12}$)
+- The MLE $\hat{\theta}$ should be obtained at a very low tolerance (e.g. $10^{-12}$)
+- The final $r_{ij}$ is the first value of $r^k_{ij}$ satisfying $|r_{ij}^k-r_{ij}^{k-1}|\le \epsilon$, where $k$ can be different for different $(i,j)$
+- Use a **larger** tolerance for $r_{ij}$ than for the MLE (e.g. $\epsilon = 10^{-4}$)
+  - As $\theta^k \rightarrow \hat{\theta}$, $r_{ij}^k$ becomes 0/0 and rounding error takes over
 
+---
 
-The final $r_{ij}$ is taken to be the first value of $r^k_{ij}$ satisfying $|r_{ij}^k-r_{ij}^{k-1}|\le \epsilon$, where $k$ can be different for different $(i,j)$.
+## SEM in practice: a simpler version
+
+Instead of iterating, approximate $\Psi'(\hat{\theta})$ directly by nudging each parameter once:
+
+1. Run EM to convergence at a very low tolerance to obtain $\hat{\theta}$
+2. For each $i = 1,\ldots,p$:
+  
+- Let $\theta(i)$ equal $\hat{\theta}$, but add a small amount $\delta_i$ to the $i^{th}$ element (e.g. $\delta_i = 10^{-4}\hat{\theta}_i$)
+- Perform one step of EM to obtain $\Psi[\theta(i)]$
+- Obtain $r_{ij} = \left\{\Psi_j[\theta(i)] - \hat{\theta}_j\right\}/\delta_i$ for $j = 1,\ldots,p$
+
+This is the version we will use in lab.
+
+::: notes
+This is a finite difference approximation to the Jacobian. It avoids choosing a second starting point and a stopping rule for r.
+If EM is stopped too early (e.g. tolerance of 1e-4), the standard errors will be wrong or missing.
+:::
 
 ---
 

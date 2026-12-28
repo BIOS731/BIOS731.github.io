@@ -37,12 +37,13 @@ Today, we cover:
   
 - Rejection sampling
 - Monte Carlo integration
+- Importance sampling
 
   
 
 Resources:
 
-- Peng Advanced Stat Computing Chapters 5-6
+- Peng Advanced Stat Computing Chapters 5-6 (importance sampling is in Chapter 6)
 
 ---
 
@@ -1067,18 +1068,113 @@ needed but can still be applied.
 
 - Monte Carlo is often the best option for multivariate integrals.
 
-- However, the sample size required for accuracy grows
-exponentially with the dimension of the integral.
+- The convergence rate does not depend on dimension: the error always shrinks like $1/\sqrt{n}$
+
+- However, the variance $\sigma^2$ can be much larger in high dimensions, so you may still need many samples
 
 ---
 
 
 
+## Importance sampling: motivation
+
+\fontsize{11pt}{12pt}\selectfont
+Suppose $Z \sim N(0,1)$ and we want $\theta = Pr(Z > 4)$. The true value is about $0.00003$.
+
+Simple Monte Carlo: sample $z_1,\ldots,z_n \sim N(0,1)$ and count how often $z_i > 4$.
+
+- With $n = 10{,}000$, we expect to see this **0.3 times**
+- Almost every sample is wasted
+
+**Idea:** sample from a different distribution that puts more samples where they matter, then correct for it.
+
+::: notes
+Ask: how many samples would you need to get a decent estimate this way?
+:::
+
+---
+
+## Importance sampling
+
+\fontsize{10pt}{11pt}\selectfont
+We want $\theta = E_f[h(X)] = \int h(x)f(x)dx$. For another density $g$ that we can sample from,
+
+$$\theta = \int h(x)\frac{f(x)}{g(x)}g(x)dx = E_g\left[h(X)\frac{f(X)}{g(X)}\right]$$
+
+So we can estimate $\theta$ by sampling from $g$ instead of $f$:
+
+1. Sample $x_1, \ldots, x_n \sim g$
+2. Calculate the **importance weights** $w(x_i) = f(x_i)/g(x_i)$
+3. Estimate $\hat{\theta} = \frac{1}{n}\sum_{i=1}^n h(x_i)w(x_i)$
+
+Need $g(x) > 0$ wherever $h(x)f(x) \ne 0$.
+
+::: notes
+Just multiplying and dividing by g. Unlike rejection sampling, we keep every sample and weight it.
+:::
+
+---
+
+## Importance sampling: choosing $g$
+
+\fontsize{11pt}{12pt}\selectfont
+The estimator is unbiased for any valid $g$, but its variance depends on the choice:
+
+$$Var(\hat{\theta}) = \frac{1}{n}Var_g\left(h(X)\frac{f(X)}{g(X)}\right)$$
+
+- **Good choice:** $g$ is large where $|h(x)|f(x)$ is large, so that the weighted values are similar in size
+- **Bad choice:** $g$ has lighter tails than $f$. A few samples get enormous weights, and the variance can be infinite
+
+::: notes
+Best possible g is proportional to |h(x)|f(x), but we usually can't sample from it. If we could, we wouldn't need this method.
+:::
+
+---
+
+## Importance sampling: example
+
+\fontsize{10pt}{11pt}\selectfont
+For $Pr(Z > 4)$, let $g$ be an exponential distribution shifted to start at 4: $g(x) = e^{-(x-4)}$ for $x > 4$.
+
+```{r, eval = TRUE}
+set.seed(731)
+n = 10000
+
+# simple Monte Carlo
+z = rnorm(n)
+h = as.numeric(z > 4)
+
+# importance sampling: every sample is greater than 4
+x = 4 + rexp(n)
+w = dnorm(x) / dexp(x - 4)
+```
+
+---
+
+## Importance sampling: example
+
+\fontsize{10pt}{11pt}\selectfont
+
+```{r, eval = TRUE}
+c(truth = pnorm(4, lower.tail = FALSE),
+  simple = mean(h), importance = mean(w))
+
+c(simple_se = sd(h) / sqrt(n), importance_se = sd(w) / sqrt(n))
+```
+
+- Same number of samples, but the standard error is more than 200 times smaller
+
+**Your turn:** what happens if you use $g = N(4, 0.1^2)$ instead? Look at a histogram of the weights.
+
+::: notes
+SE ratio is about 260 with this seed. To match this with simple Monte Carlo, we would need tens of thousands of times more samples. h(x) = 1 for every sample from g, so the estimate is just the mean of the weights.
+N(4, .1^2) has much lighter tails, so weights blow up. Only samples above 4 count, so remember to include h(x).
+:::
+
+---
+
 ## Other topics
 
-- Importance sampling
-  - An efficient adaptation of rejection sampling for computing expectations
-  - Good discussion in Peng Chapter 6
 - How random number generators actually work
 
 

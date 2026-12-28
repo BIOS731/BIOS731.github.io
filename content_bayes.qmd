@@ -158,12 +158,18 @@ samples <- rejection_sample(10000)
 ```
 
 
+{{< include _lab_wrapup.qmd >}}
+
+
 ***
 
 
 ### Lab: Intro Bayes
 
 Derive closed form solutions for Bayesian regression when variance is assumed known (slide 26).
+
+
+{{< include _lab_wrapup.qmd >}}
 
 *** 
 
@@ -187,9 +193,9 @@ gibbs_bivariate = function(x0, n = 1000,
     x[i,] = c(x1,x2)
     
     x1 = rnorm(1, mean = mu1 + rho * sigma1/sigma2 * (x2-mu2), 
-               sd = sigma1 * sqrt(1-rho))
+               sd = sigma1 * sqrt(1-rho^2))
     x2 = rnorm(1, mean = mu2 + rho * sigma2/sigma1 * (x1-mu1), 
-               sd = sigma2 * sqrt(1-rho))
+               sd = sigma2 * sqrt(1-rho^2))
   }
   colnames(x) = c("x1", "x2")
   return(x)
@@ -336,8 +342,14 @@ chain2 = gibbs_blr(cannabis$log_mmr,
 ```
 
 
+{{< include _lab_wrapup.qmd >}}
+
+
 ### Lab: Variational Inference
 
 Implement a variational inference algorithm for Bayesian linear regression, and compare it with your Gibbs sampler.
+
+
+{{< include _lab_wrapup.qmd >}}
 
 :::

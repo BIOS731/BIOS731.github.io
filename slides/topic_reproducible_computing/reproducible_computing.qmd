@@ -61,6 +61,29 @@ Course is supposed to give you tools to help with your research!
 
 ---
 
+## Notation for this course
+
+\fontsize{9pt}{10pt}\selectfont
+
+| Symbol | Meaning |
+|:-----|:----------------|
+| $i = 1,\ldots,n$; $j = 1,\ldots,p$ | Observations; predictors or parameters |
+| $Y_i$, $X_i$ | Outcome, and $p \times 1$ vector of predictors, for observation $i$ |
+| $X$ | $n \times p$ matrix whose $i$th row is $X_i^T$ |
+| $\beta$, $\theta$ | Regression coefficients, and parameters in general |
+| $\hat{\theta}$ | Estimate of $\theta$ |
+| $\theta^t$ or $\theta_t$ | Value of $\theta$ at iteration $t$ of an algorithm |
+| $l(\theta)$ | Log-likelihood |
+| $\nabla f$, $\nabla^2 f$ | Gradient (first derivatives) and Hessian (second derivatives) |
+
+Vectors are columns unless stated otherwise.
+
+::: notes
+Tell students to come back to this slide. If something in lecture doesn't match, ask!
+:::
+
+---
+
 ## Course objectives
 
 My goal for this course is for you to learn practical skills you need to become a statistical methods researcher. There are two main areas we will focus on:
