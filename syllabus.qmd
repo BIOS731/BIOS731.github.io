@@ -230,9 +230,9 @@ Students are expected to uphold the Laney Graduate School Honor Code.
 | 3/25  | Optimization II         | ADMM                                  | Quiz 4                |
 | 3/30  | R Packages              | Package basics                        | HW5 due               |
 | 4/1   | R Packages              | Rcpp, building a package              | Quiz 5                |
-| 4/6   | Special Topics          | Stochastic gradient descent           | HW6 due               |
-| 4/8   | Special Topics          | TBD                                   | Quiz 6                |
-| 4/13  | Special Topics          | TBD                                   | HW7 due               |
+| 4/6   | Special Topics          | Reinforcement learning I: foundations | HW6 due               |
+| 4/8   | Special Topics          | RL II: bandits, Q-learning            | Quiz 6                |
+| 4/13  | Special Topics          | RL III: policy gradients, LLMs        | HW7 due               |
 | 4/15  | Special Topics          | TBD                                   | Quiz 7                |
 | 4/20  | Final Presentations     | First half                            |                       |
 | 4/22  | Final Presentations     | Second half                           |                       |
