@@ -20,10 +20,10 @@ website:
             href: topic_bayesian_computing.qmd
           - text: Cluster Computing
             href: topic_cluster_computing.qmd
-          - text: R packages
-            href: topic_R_packages.qmd
           - text: Optimization II
             href: topic_optimization_II.qmd
+          - text: R packages
+            href: topic_R_packages.qmd
           - text: Other Materials
             href: topic_other_material.qmd
 
