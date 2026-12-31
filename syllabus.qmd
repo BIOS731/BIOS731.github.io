@@ -83,7 +83,7 @@ Upon successful completion of the course, students should be able to:
 ### PhD Competency Assessed
 
 - **Develop and assess new statistical methods**  
-  - Homework 1 involves designing and implementing a simulation study.
+  - Homework 2 involves designing and implementing a simulation study.
 
 - **Conduct complex statistical analyses**  
   - The final project applies a recent computational method to a real dataset.
@@ -99,8 +99,8 @@ Evaluation will be based on the following components:
 
 | Assessment                               | Percentage |
 |------------------------------------------|------------|
-| Homework (5 assignments)                 | 30%        |
-| Homework Quizzes (one per homework)      | 15%        |
+| Homework (7 assignments)                 | 30%        |
+| Homework Quizzes (6 quizzes)             | 15%        |
 | Labs                                     | 20%        |
 | Final Project and Presentation           | 30%        |
 | Participation                            | 5%         |
@@ -127,13 +127,13 @@ Students may collaborate, but submitted work must be their own and not identical
 
 Homework is due on Tuesdays at the start of class (10:00 AM). Late assignments receive a maximum of half credit. Assignments more than three days late will not be graded.
 
-Each homework is followed by an in-class quiz (see below).
+There is one homework for each module. See the [homework page](assignments.qmd) for the full list. Every homework except the last is followed by an in-class quiz (see below).
 
 ---
 
 ## Homework Quizzes (15%)
 
-A 30-minute in-class quiz will be given in the class after each homework is due. Quizzes draw directly from the homework and may include a problem from the assignment, a variation on one, or questions about your code and results. Quizzes are completed individually, without notes or AI tools. Some may involve a short live coding exercise.
+A 30-minute in-class quiz will be given in the class after each homework is due, except for Homework 7. Quizzes draw directly from the homework and may include a problem from the assignment, a variation on one, or questions about your code and results. Quizzes are completed individually, without notes or AI tools. Some may involve a short live coding exercise.
 
 Quizzes are taken on the scheduled day even if you submit the homework late. If you must miss a quiz, contact the instructor in advance to arrange a makeup.
 
@@ -220,20 +220,20 @@ Students are expected to uphold the Laney Graduate School Honor Code.
 | 2/18  | Bayesian Computing      | Numerical integration & sampling      |                       |
 | 2/23  | Bayesian Computing      | Introduction to MCMC                  | HW3 due               |
 | 2/25  | Bayesian Computing      | MCMC II                               | Quiz 3                |
-| 3/2   | TBD                     | Open                                  |                       |
+| 3/2   | Bayesian Computing      | Variational inference                 |                       |
 | 3/4   | TBD                     | Open                                  | Project proposals due |
 | 3/9   | Spring Break            | No class                              |                       |
 | 3/11  | Spring Break            | No class                              |                       |
 | 3/16  | ENAR                    | No class                              |                       |
 | 3/18  | Cloud Computing         | HPC usage (guest lecture)             |                       |
-| 3/23  | Cloud Computing         | HPC usage (guest lecture)             |                       |
-| 3/25  | Cloud Computing         | Cluster project organization          |                       |
-| 3/30  | R Packages              | Package basics                        | HW4 due               |
-| 4/1   | R Packages              | Rcpp, building a package              | Quiz 4                |
-| 4/6   | Optimization II         | LP, quantile regression               |                       |
-| 4/8   | Optimization II         | QP, LASSO                             |                       |
-| 4/13  | Optimization II         | ADMM                                  | HW5 due               |
-| 4/15  | Special Topics          | Stochastic gradient descent           | Quiz 5                |
-| 4/20  | Final Presentations     | First half                            |                       |
+| 3/23  | Cloud Computing         | HPC usage (guest lecture)             | HW4 due               |
+| 3/25  | Cloud Computing         | Cluster project organization          | Quiz 4                |
+| 3/30  | R Packages              | Package basics                        |                       |
+| 4/1   | R Packages              | Rcpp, building a package              |                       |
+| 4/6   | Optimization II         | LP, quantile regression               | HW5 due               |
+| 4/8   | Optimization II         | QP, LASSO                             | Quiz 5                |
+| 4/13  | Optimization II         | ADMM                                  | HW6 due               |
+| 4/15  | Special Topics          | Stochastic gradient descent           | Quiz 6                |
+| 4/20  | Final Presentations     | First half                            | HW7 due               |
 | 4/22  | Final Presentations     | Second half                           |                       |
 | 4/30  | Final Project Due       |                                       |                       |
